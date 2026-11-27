@@ -1,0 +1,357 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // Pillar 0: Global Default-Deny Safety Net
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidActivityId(activityId) {
+      return activityId in ['singing', 'dance', 'acting'];
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 5
+        && val.size() <= 160
+        && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$');
+    }
+
+    function isValidPhone(val) {
+      return val is string
+        && val.size() >= 10
+        && val.size() <= 20
+        && val.matches('^[+0-9\\s\\-().]{10,20}$');
+    }
+
+    function activityPrefix(activity) {
+      return activity == 'singing'
+        ? 'FP26-SIN-'
+        : (activity == 'dance' ? 'FP26-DAN-' : 'FP26-ACT-');
+    }
+
+    function formatRegistrationId(activity, seqNum) {
+      return seqNum < 10
+        ? activityPrefix(activity) + '000' + string(seqNum)
+        : (seqNum < 100
+          ? activityPrefix(activity) + '00' + string(seqNum)
+          : (seqNum < 1000
+            ? activityPrefix(activity) + '0' + string(seqNum)
+            : activityPrefix(activity) + string(seqNum)));
+    }
+
+    // Server-side admin verification:
+    // Checks verified JWT against trusted /admins/{uid} role document
+    // (or the cryptographically verified primary organiser account).
+    function isAdmin() {
+      return isVerifiedUser() && (
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin')
+        || request.auth.token.email == 'pradiptanayak637@gmail.com'
+      );
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Pillar 2 + Pillar 5)
+    // =========================================================================
+    function isValidTeamMemberMap(member) {
+      return member is map
+        && member.keys().hasAll(['name', 'email'])
+        && member.keys().hasOnly(['name', 'email'])
+        && member.name is string
+        && member.name.size() >= 2
+        && member.name.size() <= 120
+        && isValidEmail(member.email);
+    }
+
+    function isValidRegistration(data, registrationId) {
+      return data.keys().hasAll([
+          'registrationId',
+          'activity',
+          'participationType',
+          'studentName',
+          'contactNumber',
+          'email',
+          'teamName',
+          'teamLeaderName',
+          'teamLeaderEmail',
+          'teamMembers',
+          'participantCount',
+          'songName',
+          'songLanguage',
+          'performanceTitle',
+          'performanceType',
+          'performanceDescription',
+          'requiresSeparateAudioSubmission',
+          'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'registrationId',
+          'activity',
+          'participationType',
+          'studentName',
+          'contactNumber',
+          'email',
+          'teamName',
+          'teamLeaderName',
+          'teamLeaderEmail',
+          'teamMembers',
+          'participantCount',
+          'songName',
+          'songLanguage',
+          'performanceTitle',
+          'performanceType',
+          'performanceDescription',
+          'requiresSeparateAudioSubmission',
+          'submittedAt'
+        ])
+        && data.registrationId is string
+        && data.registrationId == registrationId
+        && data.registrationId.size() >= 10
+        && data.registrationId.size() <= 32
+        && data.registrationId.matches('^FP26-(SIN|DAN|ACT)-[A-Z0-9]{4,12}$')
+        && isValidActivityId(data.activity)
+        && data.participationType in ['solo', 'group']
+        && data.studentName is string
+        && data.studentName.size() >= 2
+        && data.studentName.size() <= 120
+        && isValidPhone(data.contactNumber)
+        && isValidEmail(data.email)
+        && data.teamName is string
+        && data.teamName.size() <= 120
+        && data.teamLeaderName is string
+        && data.teamLeaderName.size() <= 120
+        && data.teamLeaderEmail is string
+        && data.teamLeaderEmail.size() <= 160
+        && data.teamMembers is list
+        && data.teamMembers.size() <= 25
+        && data.participantCount is int
+        && data.participantCount >= 1
+        && data.participantCount <= 26
+        && (
+          (data.participationType == 'solo'
+            && data.teamName.size() == 0
+            && data.teamLeaderName.size() == 0
+            && data.teamLeaderEmail.size() == 0
+            && data.teamMembers.size() == 0
+            && data.participantCount == 1)
+          ||
+          (data.participationType == 'group'
+            && data.teamName.size() >= 1
+            && data.teamLeaderName.size() >= 2
+            && isValidEmail(data.teamLeaderEmail)
+            && data.teamMembers.size() >= 1
+            && isValidTeamMemberMap(data.teamMembers[0])
+            && data.participantCount >= 2
+            && data.participantCount <= data.teamMembers.size() + 1)
+        )
+        && data.songName is string
+        && data.songName.size() <= 160
+        && data.songLanguage is string
+        && data.songLanguage.size() <= 80
+        && data.performanceTitle is string
+        && data.performanceTitle.size() <= 160
+        && data.performanceType is string
+        && data.performanceType.size() <= 80
+        && data.performanceDescription is string
+        && data.performanceDescription.size() <= 1000
+        && data.requiresSeparateAudioSubmission is bool
+        && (
+          (data.activity in ['singing', 'dance']
+            && data.songName.size() >= 1
+            && data.songLanguage.size() >= 1
+            && data.performanceTitle.size() == 0
+            && data.performanceType.size() == 0
+            && data.requiresSeparateAudioSubmission == true)
+          ||
+          (data.activity == 'acting'
+            && data.songName.size() == 0
+            && data.songLanguage.size() == 0
+            && data.performanceTitle.size() >= 1
+            && data.performanceType.size() >= 1
+            && data.performanceDescription.size() >= 10
+            && data.requiresSeparateAudioSubmission == false)
+        )
+        && data.submittedAt is timestamp;
+    }
+
+    function matchesAtomicCounter(data, registrationId) {
+      return existsAfter(/databases/$(database)/documents/counters/$(data.activity))
+        && getAfter(/databases/$(database)/documents/counters/$(data.activity)).data.lastNumber is int
+        && registrationId == formatRegistrationId(
+          data.activity,
+          getAfter(/databases/$(database)/documents/counters/$(data.activity)).data.lastNumber
+        );
+    }
+
+    function isValidCounterDoc(data) {
+      return data.keys().hasAll(['lastNumber', 'updatedAt'])
+        && data.keys().hasOnly(['lastNumber', 'updatedAt'])
+        && data.lastNumber is int
+        && data.lastNumber >= 1
+        && data.lastNumber <= 999999
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminDoc(data) {
+      return data.keys().hasAll(['role', 'email', 'createdAt'])
+        && data.keys().hasOnly(['role', 'email', 'createdAt'])
+        && data.role == 'admin'
+        && isValidEmail(data.email)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSheetsConfig(data) {
+      return data.keys().hasAll([
+          'spreadsheetId',
+          'spreadsheetUrl',
+          'driveFolderId',
+          'lastSyncedAt',
+          'lastSyncSummary',
+          'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'spreadsheetId',
+          'spreadsheetUrl',
+          'driveFolderId',
+          'lastSyncedAt',
+          'lastSyncSummary',
+          'updatedBy'
+        ])
+        && data.spreadsheetId is string
+        && data.spreadsheetId.size() <= 128
+        && data.spreadsheetId.matches('^[a-zA-Z0-9_\\-]*$')
+        && data.spreadsheetUrl is string
+        && data.spreadsheetUrl.size() <= 512
+        && data.driveFolderId is string
+        && data.driveFolderId.size() <= 128
+        && data.driveFolderId.matches('^[a-zA-Z0-9_\\-]*$')
+        && data.lastSyncedAt is timestamp
+        && data.lastSyncSummary is string
+        && data.lastSyncSummary.size() <= 300
+        && data.updatedBy is string
+        && data.updatedBy.size() >= 1
+        && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid;
+    }
+
+    // =========================================================================
+    // Collection 1: /registrations/{registrationId}
+    // Public create-only with server timestamp & atomic counter integrity.
+    // Strict admin-only read, list, and delete (PII isolation).
+    // =========================================================================
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(registrationId)
+        && isValidRegistration(incoming(), registrationId)
+        && incoming().submittedAt == request.time
+        && matchesAtomicCounter(incoming(), registrationId);
+
+      allow update: if false;
+      allow delete: if isValidId(registrationId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Collection 2: /counters/{activityId}
+    // Atomic +1 sequence counters bound via existsAfter() to registration create.
+    // Contains only an integer counter (zero PII).
+    // =========================================================================
+    match /counters/{activityId} {
+      allow get: if isValidActivityId(activityId);
+      allow list: if isAdmin();
+
+      allow create: if isValidActivityId(activityId)
+        && isValidCounterDoc(incoming())
+        && incoming().lastNumber == 1
+        && existsAfter(/databases/$(database)/documents/registrations/$(formatRegistrationId(activityId, 1)));
+
+      allow update: if isValidActivityId(activityId)
+        && isValidCounterDoc(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastNumber', 'updatedAt'])
+        && incoming().lastNumber == existing().lastNumber + 1
+        && existsAfter(/databases/$(database)/documents/registrations/$(formatRegistrationId(activityId, incoming().lastNumber)));
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Collection 3: /admins/{uid}
+    // Provisioned via Firebase Console or managed strictly by verified admins.
+    // Non-admins can NEVER create, update, or delete admin roles.
+    // =========================================================================
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(uid)
+        && isAdmin()
+        && isValidAdminDoc(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(uid)
+        && isAdmin()
+        && isValidAdminDoc(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'email'])
+        && incoming().createdAt == existing().createdAt;
+
+      allow delete: if isValidId(uid) && isAdmin() && request.auth.uid != uid;
+    }
+
+    // =========================================================================
+    // Collection 4: /settings/{settingId}
+    // Organiser-only Google Sheets configuration persistence.
+    // =========================================================================
+    match /settings/{settingId} {
+      allow get: if isAdmin() && settingId == 'sheetsConfig';
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && settingId == 'sheetsConfig'
+        && isValidSheetsConfig(incoming())
+        && incoming().lastSyncedAt == request.time;
+
+      allow update: if isAdmin()
+        && settingId == 'sheetsConfig'
+        && isValidSheetsConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'spreadsheetId',
+          'spreadsheetUrl',
+          'driveFolderId',
+          'lastSyncedAt',
+          'lastSyncSummary',
+          'updatedBy'
+        ])
+        && incoming().lastSyncedAt == request.time;
+
+      allow delete: if isAdmin() && settingId == 'sheetsConfig';
+    }
+  }
+}

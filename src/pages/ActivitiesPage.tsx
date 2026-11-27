@@ -4,9 +4,7 @@ import {
   CheckCircle2,
   Mic2,
   Music,
-  Pencil,
   Theater,
-  Trash2,
   Waves,
 } from 'lucide-react';
 import { EVENT_CONFIG, type ActivityConfig } from '../config/eventConfig';
@@ -17,15 +15,11 @@ import type { PreparedRegistrationPayload } from '../utils/registrationValidatio
 
 interface ActivitiesPageProps {
   onRegisterActivity: (activity: ActivityConfig) => void;
-  onEditRegistration: (entry: PreparedRegistrationPayload) => void;
-  onDeleteRegistration: (submissionId: string) => void;
   sessionRegistrations: PreparedRegistrationPayload[];
 }
 
 export function ActivitiesPage({
   onRegisterActivity,
-  onEditRegistration,
-  onDeleteRegistration,
   sessionRegistrations,
 }: ActivitiesPageProps) {
   return (
@@ -47,75 +41,57 @@ export function ActivitiesPage({
 
       {sessionRegistrations.length > 0 && (
         <section
-          aria-label="Saved registrations"
+          aria-label="Submitted registrations in this session"
           className="rounded-2xl border border-[var(--border-strong)] bg-[var(--status-success-bg)] p-5 sm:p-6 space-y-4"
         >
-          <div className="flex items-center gap-2.5 text-[var(--status-success)]">
-            <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <h2 className="font-display text-base font-bold text-[var(--text-primary)]">
-              Saved Registrations ({sessionRegistrations.length})
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 text-[var(--status-success)]">
+              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <h2 className="font-display text-base font-bold text-[var(--text-primary)]">
+                Your Submitted Registration Receipts ({sessionRegistrations.length})
+              </h2>
+            </div>
+            <span className="text-xs text-[var(--text-muted)]">
+              Saved to cloud database · Keep your Reference ID
+            </span>
           </div>
 
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {sessionRegistrations.map((entry) => (
               <li
                 key={entry.submissionId}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs space-y-2 flex flex-col justify-between"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs space-y-1.5"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 font-semibold text-[var(--text-primary)]">
-                    <span className="capitalize">
-                      {entry.activity} · {entry.participationType}
-                    </span>
-                    <span className="font-mono-tabular text-[var(--text-muted)]">
-                      {entry.submissionId}
-                    </span>
-                  </div>
-                  <p className="font-medium text-[var(--text-primary)]">
-                    {entry.teamName ? `${entry.teamName} — ` : ''}
-                    {entry.teamLeaderName || entry.studentName}
-                  </p>
-                  {entry.teamLeaderEmail && (
-                    <p className="text-[var(--text-muted)] truncate">
-                      Leader: {entry.teamLeaderEmail}
-                    </p>
-                  )}
-                  {entry.teamMembers && entry.teamMembers.length > 0 && (
-                    <p className="text-[var(--text-secondary)]">
-                      Members ({entry.teamMembers.length}):{' '}
-                      {entry.teamMembers
-                        .map((m) => (typeof m === 'string' ? m : `${m.name} (${m.email})`))
-                        .join(', ')}
-                    </p>
-                  )}
+                <div className="flex items-center justify-between gap-2 font-semibold text-[var(--text-primary)]">
+                  <span className="capitalize">
+                    {entry.activity} · {entry.participationType}
+                  </span>
+                  <span className="font-mono-tabular text-[var(--accent-primary)]">
+                    {entry.submissionId}
+                  </span>
+                </div>
+                <p className="font-medium text-[var(--text-primary)]">
+                  {entry.teamName ? `${entry.teamName} — ` : ''}
+                  {entry.teamLeaderName || entry.studentName}
+                </p>
+                {entry.teamLeaderEmail && (
                   <p className="text-[var(--text-muted)] truncate">
-                    {entry.songName
-                      ? `${entry.songName} · ${entry.songLanguage}`
-                      : `${entry.performanceTitle} · ${entry.performanceType}`}
+                    Leader: {entry.teamLeaderEmail}
                   </p>
-                </div>
-
-                <div className="flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] pt-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onEditRegistration(entry)}
-                    aria-label={`Edit registration ${entry.submissionId}`}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
-                  >
-                    <Pencil className="h-3 w-3" aria-hidden="true" />
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onDeleteRegistration(entry.submissionId)}
-                    aria-label={`Remove registration ${entry.submissionId}`}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--status-error)] hover:bg-[var(--status-error-bg)] cursor-pointer"
-                  >
-                    <Trash2 className="h-3 w-3" aria-hidden="true" />
-                    <span>Remove</span>
-                  </button>
-                </div>
+                )}
+                {entry.teamMembers && entry.teamMembers.length > 0 && (
+                  <p className="text-[var(--text-secondary)]">
+                    Members ({entry.teamMembers.length}):{' '}
+                    {entry.teamMembers
+                      .map((m) => (typeof m === 'string' ? m : `${m.name} (${m.email})`))
+                      .join(', ')}
+                  </p>
+                )}
+                <p className="text-[var(--text-muted)] truncate">
+                  {entry.songName
+                    ? `${entry.songName} · ${entry.songLanguage}`
+                    : `${entry.performanceTitle} · ${entry.performanceType}`}
+                </p>
               </li>
             ))}
           </ul>

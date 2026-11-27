@@ -20,7 +20,10 @@ import {
 } from 'lucide-react';
 import { EVENT_CONFIG, type ActivityConfig } from '../config/eventConfig';
 import {
-  buildRegistrationPayload,
+  formatFriendlyFirestoreError,
+  submitRegistrationToFirestore,
+} from '../services/registrationService';
+import {
   countValidationErrors,
   createEmptyMember,
   createInitialFormValues,
@@ -49,10 +52,12 @@ export function RegistrationModal({
   const [values, setValues] = useState<RegistrationFormValues>(createInitialFormValues);
   const [errors, setErrors] = useState<RegistrationFormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedPayload, setSubmittedPayload] = useState<PreparedRegistrationPayload | null>(
     null
   );
 
+  const submittingLockRef = useRef(false);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -100,6 +105,8 @@ export function RegistrationModal({
     }
     setErrors({});
     setSubmitting(false);
+    setSubmitError(null);
+    submittingLockRef.current = false;
     setSubmittedPayload(null);
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
@@ -257,12 +264,15 @@ export function RegistrationModal({
     }
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingLockRef.current) return;
+
     const validationErrors = validateRegistrationForm(activity.id, values);
 
     if (countValidationErrors(validationErrors) > 0) {
       setErrors(validationErrors);
+      setSubmitError(null);
       const firstErrorKey = Object.keys(validationErrors).find((k) => k !== 'teamMemberErrors');
       if (firstErrorKey === 'teamMembers' && validationErrors.teamMemberErrors) {
         const firstIdx = Object.keys(validationErrors.teamMemberErrors)[0];
@@ -277,18 +287,58 @@ export function RegistrationModal({
       return;
     }
 
+    // Extra guard: ensure group entries include at least 1 non-leader team member
+    if (values.participationType === 'group') {
+      const leaderEmail = values.teamLeaderEmail.trim().toLowerCase();
+      const nonLeaderCount = values.teamMembers.filter((m) => {
+        const name = m.name.trim();
+        const email = m.email.trim().toLowerCase();
+        return name.length >= 2 && email.length > 0 && email !== leaderEmail;
+      }).length;
+      if (nonLeaderCount === 0) {
+        setErrors({
+          teamMembers:
+            'Please add at least 1 team member other than the Team Leader (with a different email ID).',
+        });
+        return;
+      }
+    }
+
     setErrors({});
+    setSubmitError(null);
+    submittingLockRef.current = true;
     setSubmitting(true);
 
-    window.setTimeout(() => {
-      const built = buildRegistrationPayload(activity.id, values);
-      const payload: PreparedRegistrationPayload = initialEntry
-        ? { ...built, submissionId: initialEntry.submissionId }
-        : built;
-      setSubmitting(false);
+    try {
+      const saved = await submitRegistrationToFirestore(activity.id, values);
+      const payload: PreparedRegistrationPayload = {
+        submissionId: saved.registrationId,
+        submittedAtIso: saved.submittedAtIso,
+        activity: saved.activity,
+        studentName: saved.studentName,
+        contactNumber: saved.contactNumber,
+        email: saved.email,
+        participationType: saved.participationType,
+        teamName: saved.teamName || undefined,
+        teamLeaderName: saved.teamLeaderName || undefined,
+        teamLeaderEmail: saved.teamLeaderEmail || undefined,
+        teamMembers: saved.teamMembers.length > 0 ? saved.teamMembers : undefined,
+        participantCount: saved.participantCount,
+        songName: saved.songName || undefined,
+        songLanguage: saved.songLanguage || undefined,
+        performanceTitle: saved.performanceTitle || undefined,
+        performanceType: saved.performanceType || undefined,
+        performanceDescription: saved.performanceDescription,
+        requiresSeparateAudioSubmission: saved.requiresSeparateAudioSubmission,
+      };
       setSubmittedPayload(payload);
       onSubmitted(payload);
-    }, 320);
+    } catch (error) {
+      setSubmitError(formatFriendlyFirestoreError(error));
+    } finally {
+      submittingLockRef.current = false;
+      setSubmitting(false);
+    }
   };
 
   const errorCount = countValidationErrors(errors);
@@ -510,6 +560,16 @@ export function RegistrationModal({
             </div>
           ) : (
             <form id="activity-registration-form" onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
+              {submitError && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-2xl border border-[var(--status-error)]/30 bg-[var(--status-error-bg)] px-4 py-3 text-xs sm:text-sm text-[var(--status-error)]"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               {errorCount > 0 && (
                 <div
                   role="alert"

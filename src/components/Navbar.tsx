@@ -3,7 +3,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { ThemeMode } from '../hooks/useTheme';
 
-export type PageRoute = 'home' | 'activities' | 'about';
+export type PageRoute = 'home' | 'activities' | 'about' | 'organiser';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -16,6 +16,7 @@ const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'activities', label: 'Activities' },
   { id: 'about', label: 'About Us' },
+  { id: 'organiser', label: 'Organiser' },
 ];
 
 export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarProps) {

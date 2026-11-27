@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Registration": {
+      "title": "Registration",
+      "description": "A validated solo or group student registration for Singing, Dance, or Acting.",
+      "type": "object",
+      "properties": {
+        "registrationId": {
+          "type": "string",
+          "description": "Unique registration reference ID (e.g. FP26-SIN-0001).",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^FP26-(SIN|DAN|ACT)-[A-Z0-9]{4,12}$"
+        },
+        "activity": {
+          "type": "string",
+          "description": "Event activity category.",
+          "enum": ["singing", "dance", "acting"]
+        },
+        "participationType": {
+          "type": "string",
+          "description": "Solo or group participation mode.",
+          "enum": ["solo", "group"]
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Solo performer full name, or team leader name for group entries.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "Primary mobile contact number.",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[+0-9\\s\\-().]{10,20}$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Primary email address (solo participant or team leader).",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "teamName": {
+          "type": "string",
+          "description": "Team name for group registrations (empty string for solo).",
+          "maxLength": 120
+        },
+        "teamLeaderName": {
+          "type": "string",
+          "description": "Team leader name for group registrations (empty string for solo).",
+          "maxLength": 120
+        },
+        "teamLeaderEmail": {
+          "type": "string",
+          "description": "Team leader email ID for group registrations (empty string for solo).",
+          "maxLength": 160
+        },
+        "teamMembers": {
+          "type": "array",
+          "description": "Bounded list (<= 25) of non-leader group member objects { name, email }. Empty array for solo."
+        },
+        "participantCount": {
+          "type": "integer",
+          "description": "Canonical headcount: 1 for solo; 1 (team leader) + unique non-leader teamMembers for group."
+        },
+        "songName": {
+          "type": "string",
+          "description": "Song or track title for Singing and Dance (empty string for Acting).",
+          "maxLength": 160
+        },
+        "songLanguage": {
+          "type": "string",
+          "description": "Song language or style for Singing and Dance (empty string for Acting).",
+          "maxLength": 80
+        },
+        "performanceTitle": {
+          "type": "string",
+          "description": "Performance title for Acting (empty string for Singing and Dance).",
+          "maxLength": 160
+        },
+        "performanceType": {
+          "type": "string",
+          "description": "Acting performance category such as Monologue or Skit (empty string for Singing and Dance).",
+          "maxLength": 80
+        },
+        "performanceDescription": {
+          "type": "string",
+          "description": "Performance notes or acting description.",
+          "maxLength": 1000
+        },
+        "requiresSeparateAudioSubmission": {
+          "type": "boolean",
+          "description": "True for Singing and Dance; false for Acting."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced Firestore timestamp (request.time)."
+        }
+      },
+      "required": [
+        "registrationId",
+        "activity",
+        "participationType",
+        "studentName",
+        "contactNumber",
+        "email",
+        "teamName",
+        "teamLeaderName",
+        "teamLeaderEmail",
+        "teamMembers",
+        "participantCount",
+        "songName",
+        "songLanguage",
+        "performanceTitle",
+        "performanceType",
+        "performanceDescription",
+        "requiresSeparateAudioSubmission",
+        "submittedAt"
+      ]
+    },
+    "ActivityCounter": {
+      "title": "ActivityCounter",
+      "description": "Per-activity atomic counter used in a single transaction to reserve sequential registration IDs.",
+      "type": "object",
+      "properties": {
+        "lastNumber": {
+          "type": "integer",
+          "description": "Monotonically increasing registration sequence number."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced Firestore timestamp (request.time)."
+        }
+      },
+      "required": ["lastNumber", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Organiser role document provisioned in Firebase Console or by an existing verified admin.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Trusted role string."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced creation timestamp."
+        }
+      },
+      "required": ["role", "email", "createdAt"]
+    },
+    "SheetsConfig": {
+      "title": "SheetsConfig",
+      "description": "Organiser configuration storing the active Google Sheets ID, optional Drive folder ID, and last sync summary.",
+      "type": "object",
+      "properties": {
+        "spreadsheetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "driveFolderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastSyncSummary": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "spreadsheetId",
+        "spreadsheetUrl",
+        "driveFolderId",
+        "lastSyncedAt",
+        "lastSyncSummary",
+        "updatedBy"
+      ]
+    }
+  },
+  "firestore": {
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Student registrations across Singing, Dance, and Acting. Public create-only with strict validation; admin-only read/list/delete."
+    },
+    "/counters/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityCounter" },
+      "description": "Atomic per-activity sequence counters (singing, dance, acting) incremented strictly by +1 inside the registration creation transaction."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted organiser admin roles keyed by Firebase Auth UID. Provisioned via Firebase Console; non-admins can never create or modify."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SheetsConfig" },
+      "description": "Admin-only application settings (specifically sheetsConfig) for reusing the Freshers' Party 2026 Google Sheet."
+    }
+  }
+}

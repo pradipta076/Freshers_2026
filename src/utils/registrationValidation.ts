@@ -117,6 +117,47 @@ export function normalizeStoredTeamMembers(
     .filter((entry) => entry.name.length > 0 || entry.email.length > 0);
 }
 
+/**
+ * Normalizes group team members to non-leader members only (excluding any entry
+ * whose email matches teamLeaderEmail and deduplicating duplicate member emails).
+ * Guarantees the Team Leader is never double-counted.
+ */
+export function normalizeNonLeaderTeamMembers(
+  members: TeamMemberEntry[] | undefined,
+  teamLeaderEmail: string | undefined
+): TeamMemberEntry[] {
+  if (!members || members.length === 0) return [];
+  const normalizedLeaderEmail = (teamLeaderEmail ?? '').trim().toLowerCase();
+  const seenEmails = new Set<string>();
+  const cleaned: TeamMemberEntry[] = [];
+
+  for (const member of members) {
+    const name = (member.name ?? '').trim();
+    const email = (member.email ?? '').trim().toLowerCase();
+    if (!name || !email) continue;
+    if (normalizedLeaderEmail && email === normalizedLeaderEmail) continue;
+    if (seenEmails.has(email)) continue;
+    seenEmails.add(email);
+    cleaned.push({ name, email });
+  }
+  return cleaned;
+}
+
+/**
+ * Canonical participant headcount:
+ * - Solo: strictly 1
+ * - Group: 1 (Team Leader) + unique non-leader teamMembers
+ */
+export function computeCanonicalParticipantCount(
+  participationType: ParticipationType,
+  teamMembers: TeamMemberEntry[] | undefined,
+  teamLeaderEmail?: string
+): number {
+  if (participationType === 'solo') return 1;
+  const nonLeaderMembers = normalizeNonLeaderTeamMembers(teamMembers, teamLeaderEmail);
+  return 1 + nonLeaderMembers.length;
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function normalizePhoneDigits(raw: string): string {
@@ -288,18 +329,20 @@ export function buildRegistrationPayload(
   };
 
   if (isGroup) {
-    const cleanedMembers = values.teamMembers
-      .map((member) => ({
-        name: member.name.trim(),
-        email: member.email.trim().toLowerCase(),
-      }))
-      .filter((member) => member.name.length > 0 && member.email.length > 0);
+    const teamLeaderEmail = values.teamLeaderEmail.trim().toLowerCase();
+    const cleanedMembers = normalizeNonLeaderTeamMembers(values.teamMembers, teamLeaderEmail);
 
     payload.teamName = values.teamName.trim();
     payload.teamLeaderName = values.teamLeaderName.trim();
-    payload.teamLeaderEmail = values.teamLeaderEmail.trim().toLowerCase();
+    payload.teamLeaderEmail = teamLeaderEmail;
     payload.teamMembers = cleanedMembers;
-    payload.participantCount = cleanedMembers.length + 1;
+    payload.participantCount = computeCanonicalParticipantCount(
+      'group',
+      cleanedMembers,
+      teamLeaderEmail
+    );
+  } else {
+    payload.participantCount = 1;
   }
 
   if (activity === 'singing' || activity === 'dance') {
