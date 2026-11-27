@@ -10,6 +10,7 @@ import {
   Waves,
 } from 'lucide-react';
 import { EVENT_CONFIG, type ActivityConfig } from '../config/eventConfig';
+import { FloatingSticker } from '../components/PartyStickers';
 import { ResilientImage } from '../components/ResilientImage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { PreparedRegistrationPayload } from '../utils/registrationValidation';
@@ -33,12 +34,14 @@ export function ActivitiesPage({
         <p className="text-xs font-semibold text-[var(--accent-primary)]">
           {EVENT_CONFIG.brand.name}
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
-          Step Into the Spotlight.
-        </h1>
+        <div className="inline-flex items-center gap-3">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
+            Step Into the Spotlight.
+          </h1>
+          <FloatingSticker emoji="🌟" motion="wiggle" className="text-3xl" />
+        </div>
         <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
-          Choose your stage below — Singing, Dance, or Acting — at {EVENT_CONFIG.details.venueName} on{' '}
-          {EVENT_CONFIG.details.date} ({EVENT_CONFIG.details.time}). Solo performers and teams of any size can register and attach files.
+          Choose your stage below — Singing, Dance, or Acting. Register as a solo performer or with your group.
         </p>
       </section>
 
@@ -71,11 +74,19 @@ export function ActivitiesPage({
                   </div>
                   <p className="font-medium text-[var(--text-primary)]">
                     {entry.teamName ? `${entry.teamName} — ` : ''}
-                    {entry.studentName}
+                    {entry.teamLeaderName || entry.studentName}
                   </p>
+                  {entry.teamLeaderEmail && (
+                    <p className="text-[var(--text-muted)] truncate">
+                      Leader: {entry.teamLeaderEmail}
+                    </p>
+                  )}
                   {entry.teamMembers && entry.teamMembers.length > 0 && (
                     <p className="text-[var(--text-secondary)]">
-                      Members ({entry.teamMembers.length}): {entry.teamMembers.join(', ')}
+                      Members ({entry.teamMembers.length}):{' '}
+                      {entry.teamMembers
+                        .map((m) => (typeof m === 'string' ? m : `${m.name} (${m.email})`))
+                        .join(', ')}
                     </p>
                   )}
                   <p className="text-[var(--text-muted)] truncate">
@@ -83,11 +94,6 @@ export function ActivitiesPage({
                       ? `${entry.songName} · ${entry.songLanguage}`
                       : `${entry.performanceTitle} · ${entry.performanceType}`}
                   </p>
-                  {entry.files && entry.files.length > 0 && (
-                    <p className="text-[var(--accent-primary)] truncate">
-                      Files: {entry.files.map((f) => f.name).join(', ')}
-                    </p>
-                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] pt-2.5">
@@ -255,10 +261,7 @@ function ActivityShowcaseCard({
             </dl>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-xs text-[var(--text-muted)]">
-              {EVENT_CONFIG.details.date} · {EVENT_CONFIG.details.time} · {EVENT_CONFIG.details.venueName}
-            </p>
+          <div className="flex flex-wrap items-center justify-end gap-4">
             <button
               type="button"
               onClick={onRegister}

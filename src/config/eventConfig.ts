@@ -80,7 +80,7 @@ export const EVENT_CONFIG = {
     heading: 'Your campus story begins under the stage lights.',
     paragraphs: [
       'Stepping into a new academic chapter brings fresh faces, inspiring corridors, and the excitement of a brand-new journey. Organised by Batch 2025–2027, this celebration turns classmates into lifelong friends.',
-      'Whether you love holding the microphone, owning the dance floor, bringing a script to life, or cheering from the front row of Room Number 107, there is a place for your voice at Freshers\' Party 2026.',
+      'Whether you love holding the microphone, owning the dance floor, bringing a script to life, or cheering from the front row, there is a place for your voice at Freshers\' Party 2026.',
     ],
   },
 
@@ -93,7 +93,7 @@ export const EVENT_CONFIG = {
     {
       label: 'Programme Time',
       value: '10 AM Onward',
-      note: 'Join us in Room Number 107 from 10 AM onward for the inaugural welcome and stage showcase.',
+      note: 'Join us from 10 AM onward for the inaugural welcome and stage showcase.',
     },
     {
       label: 'Venue',
@@ -126,7 +126,7 @@ export const EVENT_CONFIG = {
         'Condenser microphone on a concert stage bathed in violet and cyan volumetric lighting',
       accentToken: 'violet',
       formats: ['Solo Vocal', 'Duet / Group Harmony', 'Backing Track or Acoustic'],
-      stageGuide: 'Stage microphones provided; attach or share your backing audio track ahead of the event.',
+      stageGuide: 'Stage microphones provided; share your backing audio track with the organising team ahead of the event.',
       durationPlaceholder: '3 – 5 mins',
       requiresAudioSubmission: true,
       audioReminderText:
@@ -137,12 +137,12 @@ export const EVENT_CONFIG = {
       indexLabel: '02',
       title: 'Dance',
       subtitle: 'Kinetic Motion & Choreography',
-      tagline: 'Turn rhythm into spectacle at Room Number 107.',
+      tagline: 'Turn rhythm, energy, and teamwork into an unforgettable stage performance.',
       description:
         'Bring classical grace, contemporary storytelling, hip-hop grooves, folk rhythms, or energetic fusion medleys. Solo showcases and synchronized team performances are both welcome.',
-      image: '/src/assets/images/activity_dance_motion_1795754518549.jpg',
+      image: '/src/assets/images/activity_dance_inclusive_1795801103271.jpg',
       imageAlt:
-        'Dancer silhouette in fluid motion illuminated by violet and cyan rim lights on a reflective floor',
+        'College male and female dancers performing synchronized choreography under violet and cyan stage spotlights',
       accentToken: 'cyan',
       formats: ['Solo Choreography', 'Group Formation', 'Classical, Folk & Contemporary'],
       stageGuide: 'Prepare your final trimmed audio track in advance for smooth cueing on stage.',
@@ -156,12 +156,12 @@ export const EVENT_CONFIG = {
       indexLabel: '03',
       title: 'Acting',
       subtitle: 'Spotlight, Dialogue & Expression',
-      tagline: 'Command the silence and hold all of Room Number 107.',
+      tagline: 'Bring stories, comedy, and expression to life under the spotlight.',
       description:
         'Take center stage with sharp comic timing, expressive mime, poignant monologues, campus-life skits, or original short plays.',
-      image: '/src/assets/images/activity_acting_spotlight_1795754519943.jpg',
+      image: '/src/assets/images/activity_acting_inclusive_1795801102126.jpg',
       imageAlt:
-        'Minimalist dark theatre stage illuminated by a dramatic diagonal spotlight beam',
+        'College male and female performers acting together in an expressive live skit under theatre spotlights',
       accentToken: 'magenta',
       formats: ['Monologue / Solo Act', 'Group Skit / Short Play', 'Mime & Stand-Up'],
       stageGuide: 'Minimal props encouraged; coordinate stage lighting cues with the organising team.',
@@ -171,7 +171,18 @@ export const EVENT_CONFIG = {
   ] as ActivityConfig[],
 
   formOptions: {
-    songLanguages: ['Hindi', 'English', 'Telugu', 'Sambalpuri', 'Other'],
+    songLanguages: [
+      'Hindi',
+      'English',
+      'Odia',
+      'Sambalpuri',
+      'Telugu',
+      'Tamil',
+      'Malayalam',
+      'Kannada',
+      'Bengali',
+      'Other',
+    ],
     actingTypes: ['Monologue', 'Skit', 'Mime', 'Stand-Up / Improv', 'Short Play', 'Other'],
   },
 

@@ -215,6 +215,63 @@
   animation: confettiRise 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Playful party sticker & button crawler animations */
+@keyframes spiderPerimeterCrawl {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes stickerBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(5deg);
+  }
+}
+
+@keyframes stickerWiggle {
+  0%, 100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.08);
+  }
+}
+
+@keyframes stickerPeek {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.1) rotate(6deg);
+  }
+}
+
+.animate-spider-crawl {
+  animation: spiderPerimeterCrawl 7.5s linear infinite;
+  will-change: offset-distance, transform;
+}
+
+.animate-sticker-bob {
+  animation: stickerBob 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sticker-wiggle {
+  animation: stickerWiggle 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sticker-peek {
+  animation: stickerPeek 3.1s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* 3D perspective utilities for Interactive Digital Invitation */
 .perspective-1200 {
   perspective: 1200px;
@@ -264,7 +321,11 @@
   .animate-kinetic-wave,
   .animate-orbit-slow,
   .animate-eq-bar,
-  .animate-confetti-dot {
+  .animate-confetti-dot,
+  .animate-spider-crawl,
+  .animate-sticker-bob,
+  .animate-sticker-wiggle,
+  .animate-sticker-peek {
     animation: none !important;
   }
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ThemeMode } from '../hooks/useTheme';
+import { FloatingSticker } from './PartyStickers';
 
 interface KineticWaveTextProps {
   lines: readonly string[];
@@ -390,6 +391,31 @@ export function KineticWaveText({
         className="pointer-events-none absolute h-[220px] w-[220px] sm:h-[290px] sm:w-[290px] rounded-full border border-[var(--border-subtle)] opacity-35"
       />
 
+      {/* Playful floating festive stickers framing the kinetic typography */}
+      <FloatingSticker
+        emoji="🪩"
+        motion="bob"
+        className="absolute top-6 left-8 sm:top-8 sm:left-14 text-2xl sm:text-3xl z-10"
+      />
+      <FloatingSticker
+        emoji="🎉"
+        motion="wiggle"
+        delayMs={350}
+        className="absolute top-8 right-8 sm:top-10 sm:right-14 text-2xl sm:text-3xl z-10"
+      />
+      <FloatingSticker
+        emoji="✨"
+        motion="peek"
+        delayMs={650}
+        className="absolute bottom-8 left-10 sm:bottom-10 sm:left-16 text-xl sm:text-2xl z-10"
+      />
+      <FloatingSticker
+        emoji="🎈"
+        motion="bob"
+        delayMs={900}
+        className="absolute bottom-6 right-10 sm:bottom-8 sm:right-16 text-2xl sm:text-3xl z-10"
+      />
+
       {/* Screen-reader clean text */}
       <span className="sr-only">{fullText}</span>
 
@@ -438,10 +464,6 @@ export function KineticWaveText({
             })}
           </div>
         ))}
-
-        <p className="mt-5 text-xs font-medium tracking-wide text-[var(--text-muted)]">
-          Hover to ripple · Click anywhere to pop confetti
-        </p>
       </div>
     </div>
   );

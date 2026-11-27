@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildRegistrationPayload,
+  countValidationErrors,
   createInitialFormValues,
   isValidEmail,
   isValidPhoneNumber,
@@ -19,67 +20,73 @@ test('email and phone helpers validate realistic inputs and reject invalid ones'
   assert.equal(isValidPhoneNumber('98765abcde'), false);
 });
 
-test('singing solo form requires base fields and song fields without group errors', () => {
+test('singing solo form requires name, mobile, email, and song fields without group errors', () => {
   const empty = createInitialFormValues();
   const emptyErrors = validateRegistrationForm('singing', empty);
 
   assert.ok(emptyErrors.studentName);
-  assert.ok(emptyErrors.department);
   assert.ok(emptyErrors.contactNumber);
   assert.ok(emptyErrors.email);
   assert.ok(emptyErrors.songName);
   assert.equal(emptyErrors.teamName, undefined);
+  assert.equal(emptyErrors.teamLeaderEmail, undefined);
   assert.equal(emptyErrors.teamMembers, undefined);
 
   const validSolo = {
     ...createInitialFormValues(),
     studentName: 'Aarav Sharma',
-    department: 'M.A. Education Technology (2026–2028)',
     contactNumber: '9876543210',
     email: 'aarav@example.edu',
     participationType: 'solo' as const,
     songName: 'Rangabati Acoustic',
-    songLanguage: 'Sambalpuri',
+    songLanguage: 'Odia',
   };
 
-  assert.deepEqual(validateRegistrationForm('singing', validSolo), {});
+  assert.equal(countValidationErrors(validateRegistrationForm('singing', validSolo)), 0);
 });
 
-test('dance group form validates dynamic team members list and Other language input', () => {
+test('dance group form validates team leader email, per-member names and emails, and Other language input', () => {
   const incompleteGroup = {
     ...createInitialFormValues(),
-    studentName: 'Meera Nair',
-    department: 'M.A. Education Technology (2026–2028)',
     contactNumber: '+91 9123456789',
-    email: 'meera@example.edu',
     participationType: 'group' as const,
     songName: 'Fusion Medley',
     songLanguage: 'Other',
     customSongLanguage: '',
-    teamMembers: ['Meera'],
+    teamMembers: [{ name: 'Meera', email: 'not-an-email' }],
   };
 
   const errors = validateRegistrationForm('dance', incompleteGroup);
   assert.ok(errors.teamName);
   assert.ok(errors.teamLeaderName);
+  assert.ok(errors.teamLeaderEmail);
   assert.ok(errors.teamMembers);
+  assert.ok(errors.teamMemberErrors?.[0]?.email);
   assert.ok(errors.customSongLanguage);
+  assert.equal(errors.studentName, undefined);
 
   const validGroup = {
     ...incompleteGroup,
     teamName: 'Pulse Crew',
     teamLeaderName: 'Meera Nair',
-    teamMembers: ['Meera', 'Rohan', 'Kavya', 'Dev', 'Anu', 'Kiran'],
+    teamLeaderEmail: 'meera@example.edu',
+    teamMembers: [
+      { name: 'Rohan Das', email: 'rohan@example.edu' },
+      { name: 'Kavya Menon', email: 'kavya@example.edu' },
+      { name: 'Dev Patel', email: 'dev@example.edu' },
+    ],
     customSongLanguage: 'Instrumental / Multilingual',
   };
 
-  assert.deepEqual(validateRegistrationForm('dance', validGroup), {});
+  assert.equal(countValidationErrors(validateRegistrationForm('dance', validGroup)), 0);
 
   const payload = buildRegistrationPayload('dance', validGroup, new Date('2026-11-26T10:00:00Z'));
   assert.equal(payload.activity, 'dance');
   assert.equal(payload.participationType, 'group');
-  assert.equal(payload.participantCount, 6);
-  assert.equal(payload.teamMembers?.length, 6);
+  assert.equal(payload.teamLeaderName, 'Meera Nair');
+  assert.equal(payload.teamLeaderEmail, 'meera@example.edu');
+  assert.equal(payload.teamMembers?.length, 3);
+  assert.equal(payload.participantCount, 4);
   assert.equal(payload.songLanguage, 'Instrumental / Multilingual');
   assert.equal(payload.requiresSeparateAudioSubmission, true);
   assert.ok(payload.submissionId.startsWith('FP26-DAN-'));
@@ -89,7 +96,6 @@ test('acting form validates performance title, type, and description instead of 
   const actingMissing = {
     ...createInitialFormValues(),
     studentName: 'Karthik Rao',
-    department: 'M.A. Education Technology (2026–2028)',
     contactNumber: '9988776655',
     email: 'karthik@example.edu',
     participationType: 'solo' as const,
@@ -109,7 +115,7 @@ test('acting form validates performance title, type, and description instead of 
     performanceDescription: 'A five-minute dramatic monologue about arriving at the institute.',
   };
 
-  assert.deepEqual(validateRegistrationForm('acting', validActing), {});
+  assert.equal(countValidationErrors(validateRegistrationForm('acting', validActing)), 0);
 
   const payload = buildRegistrationPayload('acting', validActing, new Date('2026-11-26T10:00:00Z'));
   assert.equal(payload.requiresSeparateAudioSubmission, false);

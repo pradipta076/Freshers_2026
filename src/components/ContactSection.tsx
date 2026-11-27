@@ -1,5 +1,6 @@
 import { Mail, Phone, User } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
+import { FloatingSticker } from './PartyStickers';
 
 export function ContactSection() {
   const contact = EVENT_CONFIG.defaultContacts[0];
@@ -11,12 +12,15 @@ export function ContactSection() {
       className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6"
     >
       <div className="space-y-1.5">
-        <h2
-          id="contact-us-heading"
-          className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]"
-        >
-          Contact Us
-        </h2>
+        <div className="inline-flex items-center gap-2.5">
+          <h2
+            id="contact-us-heading"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]"
+          >
+            Contact Us
+          </h2>
+          <FloatingSticker emoji="👋" motion="wiggle" className="text-2xl sm:text-3xl" />
+        </div>
         <p className="text-sm text-[var(--text-secondary)]">
           For any queries regarding {EVENT_CONFIG.brand.name}, feel free to reach out.
         </p>

@@ -1,20 +1,22 @@
 import type { ActivityId } from '../config/eventConfig';
 import type { UploadedFileMeta } from './teamAndContactLogic';
-import { normalizeMembersList } from './teamAndContactLogic';
 
 export type ParticipationType = 'solo' | 'group';
 
+export interface TeamMemberEntry {
+  name: string;
+  email: string;
+}
+
 export interface RegistrationFormValues {
   studentName: string;
-  department: string;
   contactNumber: string;
   email: string;
   participationType: ParticipationType;
-  soloStageNote: string;
   teamName: string;
   teamLeaderName: string;
-  teamMembers: string[];
-  files: UploadedFileMeta[];
+  teamLeaderEmail: string;
+  teamMembers: TeamMemberEntry[];
   songName: string;
   songLanguage: string;
   customSongLanguage: string;
@@ -23,14 +25,19 @@ export interface RegistrationFormValues {
   performanceDescription: string;
 }
 
+export interface TeamMemberFieldError {
+  name?: string;
+  email?: string;
+}
+
 export type RegistrationFormErrors = Partial<
   Record<
     | 'studentName'
-    | 'department'
     | 'contactNumber'
     | 'email'
     | 'teamName'
     | 'teamLeaderName'
+    | 'teamLeaderEmail'
     | 'teamMembers'
     | 'songName'
     | 'songLanguage'
@@ -40,21 +47,22 @@ export type RegistrationFormErrors = Partial<
     | 'performanceDescription',
     string
   >
->;
+> & {
+  teamMemberErrors?: Record<number, TeamMemberFieldError>;
+};
 
 export interface PreparedRegistrationPayload {
   submissionId: string;
   submittedAtIso: string;
   activity: ActivityId;
   studentName: string;
-  department: string;
   contactNumber: string;
   email: string;
   participationType: ParticipationType;
-  soloStageNote?: string;
   teamName?: string;
   teamLeaderName?: string;
-  teamMembers?: string[];
+  teamLeaderEmail?: string;
+  teamMembers?: TeamMemberEntry[];
   participantCount?: number;
   files?: UploadedFileMeta[];
   songName?: string;
@@ -65,18 +73,20 @@ export interface PreparedRegistrationPayload {
   requiresSeparateAudioSubmission: boolean;
 }
 
+export function createEmptyMember(): TeamMemberEntry {
+  return { name: '', email: '' };
+}
+
 export function createInitialFormValues(): RegistrationFormValues {
   return {
     studentName: '',
-    department: '',
     contactNumber: '',
     email: '',
     participationType: 'solo',
-    soloStageNote: '',
     teamName: '',
     teamLeaderName: '',
-    teamMembers: ['', ''],
-    files: [],
+    teamLeaderEmail: '',
+    teamMembers: [createEmptyMember(), createEmptyMember()],
     songName: '',
     songLanguage: 'Hindi',
     customSongLanguage: '',
@@ -84,6 +94,27 @@ export function createInitialFormValues(): RegistrationFormValues {
     performanceType: 'Monologue',
     performanceDescription: '',
   };
+}
+
+/**
+ * Safely normalizes both new `{ name, email }` member entries and any
+ * legacy `string[]` entries that may exist in browser localStorage.
+ */
+export function normalizeStoredTeamMembers(
+  raw: Array<TeamMemberEntry | string> | undefined
+): TeamMemberEntry[] {
+  if (!raw || raw.length === 0) return [];
+  return raw
+    .map((entry) => {
+      if (typeof entry === 'string') {
+        return { name: entry.trim(), email: '' };
+      }
+      return {
+        name: (entry.name ?? '').trim(),
+        email: (entry.email ?? '').trim().toLowerCase(),
+      };
+    })
+    .filter((entry) => entry.name.length > 0 || entry.email.length > 0);
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -104,44 +135,100 @@ export function isValidEmail(raw: string): boolean {
   return EMAIL_PATTERN.test(raw.trim());
 }
 
+export function countValidationErrors(errors: RegistrationFormErrors): number {
+  let count = 0;
+  for (const [key, value] of Object.entries(errors)) {
+    if (key === 'teamMemberErrors') continue;
+    if (typeof value === 'string' && value.length > 0) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
 export function validateRegistrationForm(
   activity: ActivityId,
   values: RegistrationFormValues
 ): RegistrationFormErrors {
   const errors: RegistrationFormErrors = {};
 
-  if (!values.studentName.trim()) {
-    errors.studentName = 'Please enter your full name.';
-  } else if (values.studentName.trim().length < 2) {
-    errors.studentName = 'Name should be at least 2 characters.';
-  }
+  if (values.participationType === 'solo') {
+    if (!values.studentName.trim()) {
+      errors.studentName = 'Please enter your full name.';
+    } else if (values.studentName.trim().length < 2) {
+      errors.studentName = 'Name should be at least 2 characters.';
+    }
 
-  if (!values.department.trim()) {
-    errors.department = 'Please enter your programme or batch.';
-  }
+    if (!values.contactNumber.trim()) {
+      errors.contactNumber = 'Please enter a valid mobile number.';
+    } else if (!isValidPhoneNumber(values.contactNumber)) {
+      errors.contactNumber = 'Enter a valid 10 to 15 digit mobile number.';
+    }
 
-  if (!values.contactNumber.trim()) {
-    errors.contactNumber = 'Please enter a valid mobile number.';
-  } else if (!isValidPhoneNumber(values.contactNumber)) {
-    errors.contactNumber = 'Enter a valid 10 to 15 digit mobile number.';
-  }
-
-  if (!values.email.trim()) {
-    errors.email = 'Please enter your email address.';
-  } else if (!isValidEmail(values.email)) {
-    errors.email = 'Enter a valid email address (e.g., name@example.com).';
-  }
-
-  if (values.participationType === 'group') {
+    if (!values.email.trim()) {
+      errors.email = 'Please enter your email address.';
+    } else if (!isValidEmail(values.email)) {
+      errors.email = 'Enter a valid email address (e.g., name@example.com).';
+    }
+  } else {
     if (!values.teamName.trim()) {
       errors.teamName = 'Please enter your team name.';
     }
+
     if (!values.teamLeaderName.trim()) {
       errors.teamLeaderName = 'Please enter the team leader name.';
+    } else if (values.teamLeaderName.trim().length < 2) {
+      errors.teamLeaderName = 'Team leader name should be at least 2 characters.';
     }
-    const members = normalizeMembersList(values.teamMembers);
-    if (members.length < 2) {
-      errors.teamMembers = 'Please enter at least 2 team member names.';
+
+    if (!values.teamLeaderEmail.trim()) {
+      errors.teamLeaderEmail = 'Please enter the team leader email ID.';
+    } else if (!isValidEmail(values.teamLeaderEmail)) {
+      errors.teamLeaderEmail = 'Enter a valid team leader email ID.';
+    }
+
+    if (!values.contactNumber.trim()) {
+      errors.contactNumber = 'Please enter a valid mobile number.';
+    } else if (!isValidPhoneNumber(values.contactNumber)) {
+      errors.contactNumber = 'Enter a valid 10 to 15 digit mobile number.';
+    }
+
+    const memberErrors: Record<number, TeamMemberFieldError> = {};
+    let populatedRowCount = 0;
+
+    values.teamMembers.forEach((member, index) => {
+      const name = member.name.trim();
+      const email = member.email.trim();
+      if (!name && !email) return;
+
+      populatedRowCount += 1;
+      const rowError: TeamMemberFieldError = {};
+      if (!name) {
+        rowError.name = 'Enter member name.';
+      } else if (name.length < 2) {
+        rowError.name = 'Name must be at least 2 characters.';
+      }
+      if (!email) {
+        rowError.email = 'Enter member email ID.';
+      } else if (!isValidEmail(email)) {
+        rowError.email = 'Enter a valid email ID.';
+      }
+
+      if (rowError.name || rowError.email) {
+        memberErrors[index] = rowError;
+      }
+    });
+
+    if (populatedRowCount === 0) {
+      errors.teamMembers = 'Please add at least 1 team member with name and email ID.';
+      memberErrors[0] = {
+        name: 'Enter member name.',
+        email: 'Enter member email ID.',
+      };
+      errors.teamMemberErrors = memberErrors;
+    } else if (Object.keys(memberErrors).length > 0) {
+      errors.teamMembers = 'Please complete each team member name and valid email ID.';
+      errors.teamMemberErrors = memberErrors;
     }
   }
 
@@ -184,30 +271,35 @@ export function buildRegistrationPayload(
       ? values.customSongLanguage.trim()
       : values.songLanguage.trim();
 
+  const isGroup = values.participationType === 'group';
+  const primaryName = isGroup ? values.teamLeaderName.trim() : values.studentName.trim();
+  const primaryEmail = (isGroup ? values.teamLeaderEmail : values.email).trim().toLowerCase();
+
   const payload: PreparedRegistrationPayload = {
     submissionId: `FP26-${prefix}-${suffix}`,
     submittedAtIso: now.toISOString(),
     activity,
-    studentName: values.studentName.trim(),
-    department: values.department.trim(),
+    studentName: primaryName,
     contactNumber: values.contactNumber.trim(),
-    email: values.email.trim().toLowerCase(),
+    email: primaryEmail,
     participationType: values.participationType,
     performanceDescription: values.performanceDescription.trim(),
     requiresSeparateAudioSubmission: activity === 'singing' || activity === 'dance',
-    files: values.files.length > 0 ? values.files : undefined,
   };
 
-  if (values.participationType === 'solo') {
-    if (values.soloStageNote.trim()) {
-      payload.soloStageNote = values.soloStageNote.trim();
-    }
-  } else {
-    const members = normalizeMembersList(values.teamMembers);
+  if (isGroup) {
+    const cleanedMembers = values.teamMembers
+      .map((member) => ({
+        name: member.name.trim(),
+        email: member.email.trim().toLowerCase(),
+      }))
+      .filter((member) => member.name.length > 0 && member.email.length > 0);
+
     payload.teamName = values.teamName.trim();
     payload.teamLeaderName = values.teamLeaderName.trim();
-    payload.teamMembers = members;
-    payload.participantCount = members.length;
+    payload.teamLeaderEmail = values.teamLeaderEmail.trim().toLowerCase();
+    payload.teamMembers = cleanedMembers;
+    payload.participantCount = cleanedMembers.length + 1;
   }
 
   if (activity === 'singing' || activity === 'dance') {
