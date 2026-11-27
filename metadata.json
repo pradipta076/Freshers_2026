@@ -1,0 +1,6 @@
+{
+  "name": "Eduverse",
+  "description": "Digital festival-inspired Freshers Party experience for incoming students at Regional Institute of Education, Nellore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

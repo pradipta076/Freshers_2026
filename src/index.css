@@ -1,0 +1,270 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light mode tokens — warm off-white canvas with refined violet & cyan accents */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f3f1ec;
+  --bg-surface-glass: rgba(255, 255, 255, 0.82);
+  --text-primary: #141422;
+  --text-secondary: #43445c;
+  --text-muted: #666882;
+  --border-subtle: rgba(20, 20, 34, 0.1);
+  --border-strong: rgba(20, 20, 34, 0.2);
+
+  --accent-primary: #6d28d9;
+  --accent-primary-hover: #5b21b6;
+  --accent-primary-soft: rgba(109, 40, 217, 0.09);
+  --accent-secondary: #9333ea;
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --accent-on-primary: #ffffff;
+
+  --glow-violet: rgba(124, 58, 237, 0.14);
+  --glow-cyan: rgba(8, 145, 178, 0.12);
+  --shadow-card: 0 10px 30px -16px rgba(20, 20, 34, 0.12);
+  --shadow-elevated: 0 24px 60px -24px rgba(20, 20, 34, 0.18);
+
+  --status-error: #be123c;
+  --status-error-bg: rgba(190, 18, 60, 0.08);
+  --status-success: #047857;
+  --status-success-bg: rgba(4, 120, 87, 0.09);
+}
+
+.dark {
+  /* Dark mode tokens — deep midnight canvas with luminous electric violet & crisp cyan */
+  --bg-canvas: #070812;
+  --bg-surface: #0f1122;
+  --bg-surface-alt: #151830;
+  --bg-surface-glass: rgba(15, 17, 34, 0.78);
+  --text-primary: #f4f5fb;
+  --text-secondary: #c4c7df;
+  --text-muted: #9094b4;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --accent-primary: #8b5cf6;
+  --accent-primary-hover: #a78bfa;
+  --accent-primary-soft: rgba(139, 92, 246, 0.16);
+  --accent-secondary: #c084fc;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --accent-on-primary: #070812;
+
+  --glow-violet: rgba(139, 92, 246, 0.26);
+  --glow-cyan: rgba(34, 211, 238, 0.18);
+  --shadow-card: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 28px 72px -24px rgba(0, 0, 0, 0.85);
+
+  --status-error: #fb7185;
+  --status-error-bg: rgba(251, 113, 133, 0.14);
+  --status-success: #34d399;
+  --status-success-bg: rgba(52, 211, 153, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gradient-headline {
+  background-image: linear-gradient(
+    115deg,
+    var(--text-primary) 0%,
+    var(--accent-primary) 48%,
+    var(--accent-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms ease, border-color 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-alt {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 220ms ease, border-color 180ms ease;
+}
+
+.surface-glass {
+  background-color: var(--bg-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Subtle festival orbital float & acoustic equalizer animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes equalizerPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes confettiRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), -42px, 0) scale(1.05);
+  }
+}
+
+@keyframes kineticFloatWave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-kinetic-wave {
+  animation: kineticFloatWave 3.6s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: equalizerPulse 1.6s ease-in-out infinite;
+}
+
+.animate-confetti-dot {
+  animation: confettiRise 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D perspective utilities for Interactive Digital Invitation */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Skip to main content accessibility link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Strict prefers-reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float-slow,
+  .animate-kinetic-wave,
+  .animate-orbit-slow,
+  .animate-eq-bar,
+  .animate-confetti-dot {
+    animation: none !important;
+  }
+}
