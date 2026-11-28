@@ -44,13 +44,18 @@ export interface TeamMemberPlaceholder {
 
 /**
  * CENTRALIZED EVENT CONFIGURATION
- * Freshers' Party 2026 — M.A. Education Technology
+ * UTKARSH — Freshers' Party 2026 · M.A. Education Technology
  * NCERT – Regional Institute of Education, Nellore
  */
 export const EVENT_CONFIG = {
   brand: {
-    name: "Freshers' Party 2026",
-    welcomePrefix: 'Welcome to the',
+    title: 'UTKARSH',
+    year: '2026',
+    shortTitle: 'UTKARSH 2026',
+    eventContext: "Freshers' Party 2026",
+    fullTitle: "UTKARSH — Freshers' Party 2026",
+    name: "UTKARSH — Freshers' Party 2026",
+    welcomePrefix: 'Welcome to',
     tagline: 'New Faces. New Stories. One Unforgettable Celebration.',
     editionLabel: 'M.A. Education Technology',
     institution: 'NCERT – Regional Institute of Education, Nellore',
@@ -68,7 +73,7 @@ export const EVENT_CONFIG = {
       'Step into your first chapter at NCERT – Regional Institute of Education, Nellore. A vibrant day of live vocals, choreography, stage storytelling, and lasting friendships awaits Batch 2026–2028.',
     primaryCta: 'Explore Activities',
     secondaryCta: 'View Invitation',
-    floatingHeadlineLines: ['Welcome', 'to the', 'Party'] as const,
+    floatingHeadlineLines: ['Welcome', 'to', 'UTKARSH'] as const,
   },
 
   details: {
@@ -83,8 +88,8 @@ export const EVENT_CONFIG = {
     eyebrow: 'Welcome, Batch 2026–2028',
     heading: 'Your campus story begins under the stage lights.',
     paragraphs: [
-      'Stepping into a new academic chapter brings fresh faces, inspiring corridors, and the excitement of a brand-new journey. Organised by Batch 2025–2027, this celebration turns classmates into lifelong friends.',
-      'Whether you love holding the microphone, owning the dance floor, bringing a script to life, or cheering from the front row, there is a place for your voice at Freshers\' Party 2026.',
+      'Stepping into a new academic chapter brings fresh faces, inspiring corridors, and the excitement of a brand-new journey. Organised by Batch 2025–2027, UTKARSH turns classmates into lifelong friends.',
+      'Whether you love holding the microphone, owning the dance floor, bringing a script to life, or cheering from the front row, there is a place for your voice at UTKARSH — Freshers\' Party 2026.',
     ],
   },
 
@@ -92,7 +97,7 @@ export const EVENT_CONFIG = {
     {
       label: 'Event Date',
       value: '4 December 2026',
-      note: 'Mark your calendar for Freshers\' Party 2026.',
+      note: 'Mark your calendar for UTKARSH — Freshers\' Party 2026.',
     },
     {
       label: 'Programme Time',
@@ -193,15 +198,15 @@ export const EVENT_CONFIG = {
   notices: [
     {
       id: 'notice-1',
-      title: "Performer Registrations Open — Freshers' Party 2026",
+      title: "Performer Registrations Open — UTKARSH | Freshers' Party 2026",
       category: 'Registration',
       dateLabel: '4 December 2026 · 10 AM Onward',
       summary:
         'Students of M.A. Education Technology interested in Singing, Dance, or Acting can register via the Activities page for solo or group performances.',
       documentLabel: 'Download Guidelines (.txt)',
-      documentFilename: 'freshers-party-2026-guidelines.txt',
+      documentFilename: 'utkarsh-freshers-party-2026-guidelines.txt',
       documentBody:
-        "FRESHERS' PARTY 2026 — M.A. EDUCATION TECHNOLOGY\nNCERT – REGIONAL INSTITUTE OF EDUCATION, NELLORE\n\nDate: 4 December 2026\nTime: 10 AM Onward\nVenue: Room Number 107, Regional Institute of Education, Nellore\nOrganised by: Batch 2025–2027 | Welcoming: Batch 2026–2028\n\n1. Categories: Singing, Dance, and Acting (Solo & Group).\n2. Audio Tracks: Singing and Dance participants should share backing tracks with the organising team prior to soundcheck.\n3. Check-in: Performers are requested to report to Room Number 107 ahead of 10 AM.",
+        "UTKARSH — FRESHERS' PARTY 2026 · M.A. EDUCATION TECHNOLOGY\nNCERT – REGIONAL INSTITUTE OF EDUCATION, NELLORE\n\nDate: 4 December 2026\nTime: 10 AM Onward\nVenue: Room Number 107, Regional Institute of Education, Nellore\nOrganised by: Batch 2025–2027 | Welcoming: Batch 2026–2028\n\n1. Categories: Singing, Dance, and Acting (Solo & Group).\n2. Audio Tracks: Singing and Dance participants should share backing tracks with the organising team prior to soundcheck.\n3. Check-in: Performers are requested to report to Room Number 107 ahead of 10 AM.",
     },
     {
       id: 'notice-2',
@@ -211,9 +216,9 @@ export const EVENT_CONFIG = {
       summary:
         'Participants registering for Singing or Dance can upload supporting files directly inside the registration form or submit their final MP3/WAV track to the Batch 2025–2027 audio desk.',
       documentLabel: 'Download Audio Checklist (.txt)',
-      documentFilename: 'freshers-party-2026-audio-checklist.txt',
+      documentFilename: 'utkarsh-freshers-party-2026-audio-checklist.txt',
       documentBody:
-        "FRESHERS' PARTY 2026 — AUDIO SUBMISSION CHECKLIST\n\n- Preferred Format: MP3 (320 kbps) or WAV\n- Suggested Filename: Category_ParticipantOrTeamName_SongTitle.mp3\n- Keep a backup copy available on 4 December 2026 at Room Number 107, Regional Institute of Education, Nellore.",
+        "UTKARSH — FRESHERS' PARTY 2026 · AUDIO SUBMISSION CHECKLIST\n\n- Preferred Format: MP3 (320 kbps) or WAV\n- Suggested Filename: Category_ParticipantOrTeamName_SongTitle.mp3\n- Keep a backup copy available on 4 December 2026 at Room Number 107, Regional Institute of Education, Nellore.",
     },
     {
       id: 'notice-3',
@@ -221,7 +226,7 @@ export const EVENT_CONFIG = {
       category: 'Schedule',
       dateLabel: '4 December 2026',
       summary:
-        'Freshers\' Party 2026 begins at 10 AM onward at Room Number 107, Regional Institute of Education, Nellore. All members of Batch 2026–2028 are warmly invited.',
+        'UTKARSH — Freshers\' Party 2026 begins at 10 AM onward at Room Number 107, Regional Institute of Education, Nellore. All members of Batch 2026–2028 are warmly invited.',
     },
   ] as NoticeItem[],
 
@@ -233,16 +238,23 @@ export const EVENT_CONFIG = {
       email: 'pradiptanayak637@gmail.com',
       updatedAtIso: '2026-11-27T00:00:00.000Z',
     },
+    {
+      id: 'contact-deepak',
+      name: 'DEEPAK KUMAR MAHTO',
+      mobileNumber: '7903594418',
+      email: 'dkmkatiyar@gmail.com',
+      updatedAtIso: '2026-11-27T00:00:00.000Z',
+    },
   ],
 
   about: {
-    eyebrow: 'About the Celebration',
+    eyebrow: 'UTKARSH · About the Celebration',
     heading: 'Hosted with warmth for Batch 2026–2028.',
     institutionTitle: 'NCERT – Regional Institute of Education, Nellore',
     institutionDescription:
       'NCERT – Regional Institute of Education, Nellore is home to the M.A. Education Technology programme — a vibrant academic community dedicated to educational innovation, collaboration, and holistic student growth.',
     partyDescription:
-      "Freshers' Party 2026 is organised by the Second Year (3rd Semester) Batch 2025–2027 to welcome the incoming Batch 2026–2028. Held on 4 December 2026 from 10 AM onward at Room Number 107, the celebration brings everyone together for music, dance, drama, and lasting friendships.",
+      "UTKARSH — Freshers' Party 2026 is organised by the Second Year (3rd Semester) Batch 2025–2027 to welcome the incoming Batch 2026–2028. Held on 4 December 2026 from 10 AM onward at Room Number 107, UTKARSH brings everyone together for music, dance, drama, and lasting friendships.",
     teamHeading: 'Organising Team · Batch 2025–2027',
     teamSubheading: 'Second Year · 3rd Semester Students (Batch 2025–2027)',
     teamMembers: [
@@ -253,6 +265,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Developer',
         description: 'Batch 2025–2027 · Website Developer & Organising Team',
+        photoUrl: `${typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/'}assets/aistudio/passport-photo_45afc194.png`,
       },
       {
         id: 'member-anuthi',

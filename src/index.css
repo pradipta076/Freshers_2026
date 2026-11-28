@@ -23,10 +23,14 @@
   --accent-secondary: #9333ea;
   --accent-cyan: #0891b2;
   --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --accent-gold: #b45309;
+  --accent-gold-bright: #d97706;
+  --accent-gold-soft: rgba(180, 83, 9, 0.1);
   --accent-on-primary: #ffffff;
 
   --glow-violet: rgba(124, 58, 237, 0.14);
   --glow-cyan: rgba(8, 145, 178, 0.12);
+  --glow-gold: rgba(217, 119, 6, 0.16);
   --shadow-card: 0 10px 30px -16px rgba(20, 20, 34, 0.12);
   --shadow-elevated: 0 24px 60px -24px rgba(20, 20, 34, 0.18);
 
@@ -54,10 +58,14 @@
   --accent-secondary: #c084fc;
   --accent-cyan: #22d3ee;
   --accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --accent-gold: #f5b942;
+  --accent-gold-bright: #fde68a;
+  --accent-gold-soft: rgba(245, 185, 66, 0.14);
   --accent-on-primary: #070812;
 
   --glow-violet: rgba(139, 92, 246, 0.26);
   --glow-cyan: rgba(34, 211, 238, 0.18);
+  --glow-gold: rgba(245, 185, 66, 0.22);
   --shadow-card: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
   --shadow-elevated: 0 28px 72px -24px rgba(0, 0, 0, 0.85);
 
@@ -121,6 +129,38 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.gradient-utkarsh {
+  background-image: linear-gradient(
+    112deg,
+    #b45309 0%,
+    #d97706 24%,
+    #6d28d9 68%,
+    #0891b2 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .gradient-utkarsh {
+  background-image: linear-gradient(
+    112deg,
+    #fef08a 0%,
+    #f5b942 28%,
+    #a78bfa 70%,
+    #22d3ee 100%
+  );
+}
+
+.utkarsh-accent-rule {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-gold-bright) 0%,
+    var(--accent-primary) 58%,
+    var(--accent-cyan) 100%
+  );
 }
 
 .surface-card {

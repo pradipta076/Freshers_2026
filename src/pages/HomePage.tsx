@@ -37,14 +37,14 @@ export function HomePage({
 
   return (
     <div className="space-y-24 pb-8">
-      {/* HERO SECTION — Restored original 2-column vibrant festival layout & starfield */}
+      {/* HERO SECTION — UTKARSH centerpiece with 2-column vibrant festival layout & starfield */}
       <section className="relative overflow-hidden border-b border-[var(--border-subtle)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-[540px] w-[780px] -translate-x-1/2 rounded-full blur-3xl"
+          className="pointer-events-none absolute -top-32 left-1/2 h-[540px] w-[820px] -translate-x-1/2 rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, var(--glow-violet) 0%, var(--glow-cyan) 48%, transparent 74%)',
+              'radial-gradient(circle, var(--glow-gold) 0%, var(--glow-violet) 42%, var(--glow-cyan) 68%, transparent 82%)',
           }}
         />
 
@@ -54,14 +54,25 @@ export function HomePage({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Hero Editorial Column */}
             <div className="flex flex-col justify-center lg:col-span-6 space-y-6">
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-[var(--accent-primary)]">
                   <span>{EVENT_CONFIG.brand.welcomePrefix}</span>
                   <FloatingSticker emoji="🥳" motion="wiggle" className="text-base" />
                 </p>
-                <h1 className="font-display text-[clamp(2.65rem,5.2vw,4.5rem)] font-bold leading-[1.03] tracking-tight">
-                  <span className="gradient-headline">{EVENT_CONFIG.brand.name}</span>
+
+                <h1 className="font-display text-[clamp(3.25rem,6.4vw,5.35rem)] font-bold leading-[0.94] tracking-[0.03em]">
+                  <span className="gradient-utkarsh">{EVENT_CONFIG.brand.title}</span>
                 </h1>
+
+                <div className="flex items-center gap-3 pt-1">
+                  <span
+                    aria-hidden="true"
+                    className="h-[2px] w-10 sm:w-12 rounded-full utkarsh-accent-rule shrink-0"
+                  />
+                  <p className="font-display text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+                    {EVENT_CONFIG.brand.eventContext}
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-1.5">

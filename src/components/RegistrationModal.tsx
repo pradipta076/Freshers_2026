@@ -421,17 +421,21 @@ export function RegistrationModal({
                       Registration Confirmed 🎉
                     </h3>
                     <p className="text-sm text-[var(--text-secondary)]">
-                      Thank you,{' '}
+                      Welcome to{' '}
+                      <span className="font-semibold text-[var(--accent-gold)]">
+                        {EVENT_CONFIG.brand.title}
+                      </span>
+                      ,{' '}
                       <span className="font-semibold text-[var(--text-primary)]">
                         {submittedPayload.participationType === 'group'
                           ? `${submittedPayload.teamName} (${submittedPayload.teamLeaderName})`
                           : submittedPayload.studentName}
                       </span>
-                      . Your{' '}
+                      ! Your{' '}
                       <span className="font-semibold text-[var(--text-primary)]">
                         {activity.title} ({submittedPayload.participationType === 'solo' ? 'Solo' : 'Group'})
                       </span>{' '}
-                      entry has been saved.
+                      entry for {EVENT_CONFIG.brand.eventContext} has been saved.
                     </p>
                     <p className="font-mono-tabular text-xs text-[var(--text-muted)] pt-1">
                       Reference: {submittedPayload.submissionId}

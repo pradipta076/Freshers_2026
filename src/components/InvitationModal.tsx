@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Calendar, Clock, MapPin, RotateCw, Sparkles, X } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { UtkarshEmblem } from './BrandMark';
 
 interface InvitationModalProps {
   isOpen: boolean;
@@ -90,14 +91,14 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <div>
-            <p className="text-xs font-semibold text-[var(--accent-primary)]">
-              {EVENT_CONFIG.brand.programme}
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+              {EVENT_CONFIG.brand.eventContext} &middot; {EVENT_CONFIG.brand.programme}
             </p>
             <h2
               id="invitation-dialog-title"
               className="mt-1 font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]"
             >
-              {EVENT_CONFIG.brand.name} Invitation
+              {EVENT_CONFIG.brand.title} Official Invitation
             </h2>
           </div>
 
@@ -150,7 +151,7 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
             {/* FRONT FACE */}
             <div
               aria-hidden={flipped}
-              className={`absolute inset-0 overflow-hidden rounded-2xl border border-violet-400/35 bg-gradient-to-br from-[#120d2b] via-[#1c1545] to-[#0b2338] p-6 sm:p-10 text-white shadow-xl flex flex-col justify-between ${
+              className={`absolute inset-0 overflow-hidden rounded-2xl border border-amber-300/35 bg-gradient-to-br from-[#120d2b] via-[#1c1545] to-[#0b2338] p-6 sm:p-10 text-white shadow-xl flex flex-col justify-between ${
                 reducedMotion && flipped ? 'opacity-0 pointer-events-none' : 'opacity-100'
               }`}
               style={{
@@ -161,18 +162,18 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
               {/* Decorative corner border frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-xl border border-white/15"
+                className="pointer-events-none absolute inset-3 rounded-xl border border-amber-200/20"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-violet-500/25 blur-3xl"
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl"
               />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"
               />
 
-              <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-medium text-cyan-200/90">
+              <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-medium text-amber-200/90">
                 <span className="inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                   <span>You Are Cordially Invited</span>
@@ -180,17 +181,25 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
                 <span className="font-mono-tabular text-white/70">PREVIEW CARD</span>
               </div>
 
-              <div className="relative z-10 my-auto py-6 text-center space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-200/90">
+              <div className="relative z-10 my-auto py-5 text-center space-y-3.5">
+                <div className="flex justify-center">
+                  <UtkarshEmblem size={42} />
+                </div>
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-violet-200/90">
                   {EVENT_CONFIG.brand.institution}
                 </p>
-                <h3 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
-                  {EVENT_CONFIG.brand.name}
-                </h3>
+                <div className="space-y-1.5">
+                  <h3 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[0.06em] bg-gradient-to-r from-amber-100 via-amber-300 to-cyan-200 bg-clip-text text-transparent">
+                    {EVENT_CONFIG.brand.title}
+                  </h3>
+                  <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-amber-300">
+                    {EVENT_CONFIG.brand.eventContext}
+                  </p>
+                </div>
                 <p className="text-sm sm:text-base text-white/85 font-medium">
                   {EVENT_CONFIG.brand.programme}
                 </p>
-                <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent" />
+                <div className="mx-auto h-px w-28 bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
                 <p className="text-xs sm:text-sm text-white/75">
                   Organised by{' '}
                   <span className="font-semibold text-white">
@@ -204,8 +213,8 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
               </div>
 
               <div className="relative z-10 flex items-center justify-center">
-                <span className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm">
-                  <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 rounded-xl border border-amber-200/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+                  <RotateCw className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
                   <span>Click card to flip for schedule &amp; venue</span>
                 </span>
               </div>
@@ -224,14 +233,14 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
               }}
             >
               <div className="space-y-2 border-b border-[var(--border-subtle)] pb-4">
-                <p className="text-xs font-semibold text-[var(--accent-primary)]">
-                  Celebration Highlights
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+                  {EVENT_CONFIG.brand.title} &middot; Celebration Highlights
                 </p>
                 <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                   Join Us for an Unforgettable Day
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Live vocals, energetic dance performances, expressive acting acts, games, and warm welcomes as we celebrate Batch {EVENT_CONFIG.brand.welcomingBatch}.
+                  Live vocals, energetic dance performances, expressive acting acts, games, and warm welcomes as we celebrate Batch {EVENT_CONFIG.brand.welcomingBatch} at {EVENT_CONFIG.brand.title}.
                 </p>
               </div>
 

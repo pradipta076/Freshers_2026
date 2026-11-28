@@ -24,7 +24,8 @@ import {
   Waves,
   X,
 } from 'lucide-react';
-import type { ActivityId } from '../config/eventConfig';
+import { EVENT_CONFIG, type ActivityId } from '../config/eventConfig';
+import { UtkarshEmblem } from '../components/BrandMark';
 import {
   connectGoogleSheetsAccess,
   getValidWorkspaceAccessToken,
@@ -401,20 +402,21 @@ export function OrganiserDashboardPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 sm:px-6 sm:py-24">
         <section className="surface-card rounded-3xl p-6 sm:p-10 space-y-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
-            <ShieldCheck className="h-7 w-7" aria-hidden="true" />
+          <div className="mx-auto flex items-center justify-center gap-2.5">
+            <UtkarshEmblem size={36} />
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-              Organiser Access Only
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+              {EVENT_CONFIG.brand.title} &middot; {EVENT_CONFIG.brand.eventContext}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
               Organiser Dashboard
             </h1>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-              Sign in with your authorised Google account to view Singing, Dance, and Acting
-              registrations, export formatted MS Excel sheets, or sync with Google Sheets.
+              Sign in with your authorised Google account to manage {EVENT_CONFIG.brand.title}{' '}
+              Singing, Dance, and Acting registrations, export formatted MS Excel sheets, or sync
+              with Google Sheets.
             </p>
           </div>
 
@@ -569,9 +571,15 @@ export function OrganiserDashboardPage() {
       {/* Top Organiser Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent-primary)]">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Verified Organiser Session</span>
+          <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span className="font-bold uppercase tracking-[0.16em] text-[var(--accent-gold)]">
+              {EVENT_CONFIG.brand.title} &middot; {EVENT_CONFIG.brand.eventContext}
+            </span>
+            <span aria-hidden="true" className="text-[var(--text-muted)]">&bull;</span>
+            <span className="inline-flex items-center gap-1.5 text-[var(--accent-primary)]">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Verified Organiser Session</span>
+            </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             Registrations Dashboard

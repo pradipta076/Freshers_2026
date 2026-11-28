@@ -25,8 +25,8 @@ export function ActivitiesPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16">
       <section className="max-w-3xl space-y-4">
-        <p className="text-xs font-semibold text-[var(--accent-primary)]">
-          {EVENT_CONFIG.brand.name}
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
+          {EVENT_CONFIG.brand.title} &middot; {EVENT_CONFIG.brand.eventContext}
         </p>
         <div className="inline-flex items-center gap-3">
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -35,7 +35,7 @@ export function ActivitiesPage({
           <FloatingSticker emoji="🌟" motion="wiggle" className="text-3xl" />
         </div>
         <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
-          Choose your stage below — Singing, Dance, or Acting. Register as a solo performer or with your group.
+          Choose your stage at {EVENT_CONFIG.brand.title} — Singing, Dance, or Acting. Register as a solo performer or with your group.
         </p>
       </section>
 

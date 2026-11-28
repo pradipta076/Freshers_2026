@@ -38,7 +38,7 @@ export default function App() {
   const [sessionReceipts, setSessionReceipts] = useState<PreparedRegistrationPayload[]>([]);
 
   useEffect(() => {
-    document.title = `${EVENT_CONFIG.brand.name} — ${EVENT_CONFIG.brand.programme} | ${EVENT_CONFIG.brand.institution}`;
+    document.title = `${EVENT_CONFIG.brand.fullTitle} | ${EVENT_CONFIG.brand.programme} · NCERT – RIE Nellore`;
   }, []);
 
   useEffect(() => {

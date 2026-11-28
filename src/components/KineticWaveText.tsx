@@ -230,11 +230,11 @@ export function KineticWaveText({
           if (state.glow > 0.08) {
             const g = Math.min(1, state.glow);
             if (isDark) {
-              el.style.color = g > 0.55 ? '#22d3ee' : '#c084fc';
-              el.style.filter = `drop-shadow(0 0 ${(18 * g).toFixed(1)}px rgba(34, 211, 238, ${(0.55 * g).toFixed(2)})) drop-shadow(0 6px ${(16 * g).toFixed(1)}px rgba(139, 92, 246, ${(0.45 * g).toFixed(2)}))`;
+              el.style.color = g > 0.62 ? '#fde68a' : g > 0.36 ? '#22d3ee' : '#c084fc';
+              el.style.filter = `drop-shadow(0 0 ${(18 * g).toFixed(1)}px rgba(245, 185, 66, ${(0.52 * g).toFixed(2)})) drop-shadow(0 6px ${(16 * g).toFixed(1)}px rgba(139, 92, 246, ${(0.45 * g).toFixed(2)}))`;
             } else {
-              el.style.color = g > 0.55 ? '#0e7490' : '#5b21b6';
-              el.style.filter = `drop-shadow(0 4px ${(10 * g).toFixed(1)}px rgba(91, 33, 182, ${(0.22 * g).toFixed(2)}))`;
+              el.style.color = g > 0.62 ? '#b45309' : g > 0.36 ? '#0e7490' : '#5b21b6';
+              el.style.filter = `drop-shadow(0 4px ${(10 * g).toFixed(1)}px rgba(180, 83, 9, ${(0.24 * g).toFixed(2)}))`;
             }
           } else {
             el.style.color = '';
@@ -342,12 +342,12 @@ export function KineticWaveText({
 
   const getLineClasses = (lineIndex: number) => {
     if (lineIndex === 0) {
-      return 'font-display font-bold tracking-tight text-[clamp(3.25rem,6vw,5.4rem)] leading-[0.96] text-[var(--text-primary)]';
+      return 'font-display font-bold tracking-tight text-[clamp(2.85rem,5.2vw,4.75rem)] leading-[0.98] text-[var(--text-primary)]';
     }
     if (lineIndex === 1) {
-      return 'font-display italic font-medium tracking-normal text-[clamp(2rem,3.5vw,3.1rem)] leading-[1.12] text-[var(--accent-primary)]';
+      return 'font-display italic font-medium tracking-normal text-[clamp(1.85rem,3.2vw,2.85rem)] leading-[1.12] text-[var(--accent-primary)]';
     }
-    return 'font-display font-bold tracking-tight text-[clamp(3.85rem,7.2vw,6.4rem)] leading-[0.92] text-[var(--accent-cyan)]';
+    return 'font-display font-bold tracking-[0.04em] text-[clamp(3.05rem,5.8vw,5.25rem)] leading-[0.94] text-[var(--accent-gold)]';
   };
 
   const idleWaveActive = !reducedMotion && !paused;
@@ -372,10 +372,10 @@ export function KineticWaveText({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 m-auto h-[320px] w-[360px] sm:h-[400px] sm:w-[500px] rounded-full blur-3xl transition-opacity duration-300"
         style={{
-          opacity: isHovering ? 1 : 0.85,
+          opacity: isHovering ? 1 : 0.88,
           transition: 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease',
           background:
-            'radial-gradient(circle at 38% 35%, var(--glow-violet) 0%, var(--glow-cyan) 48%, rgba(251, 191, 36, 0.12) 72%, transparent 86%)',
+            'radial-gradient(circle at 42% 38%, var(--glow-gold) 0%, var(--glow-violet) 44%, var(--glow-cyan) 72%, transparent 88%)',
         }}
       />
 

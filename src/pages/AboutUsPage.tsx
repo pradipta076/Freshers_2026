@@ -15,7 +15,7 @@ export function AboutUsPage({
       {/* Header & Celebration Introduction */}
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6 space-y-4">
-          <p className="text-xs font-semibold text-[var(--accent-primary)]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
             {EVENT_CONFIG.about.eyebrow}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -53,7 +53,9 @@ export function AboutUsPage({
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-cyan)]">
               <Users className="h-4 w-4" aria-hidden="true" />
-              <span>Behind {EVENT_CONFIG.brand.name}</span>
+              <span>
+                Behind {EVENT_CONFIG.brand.title} &middot; {EVENT_CONFIG.brand.eventContext}
+              </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
               {EVENT_CONFIG.about.teamHeading}
@@ -72,31 +74,31 @@ export function AboutUsPage({
                 key={member.id}
                 className="surface-card flex flex-col overflow-hidden rounded-2xl"
               >
-                <div className="relative aspect-[4/3] flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#19163a] via-[#1b1a33] to-[#0f2636] text-white">
-                  {member.photoUrl ? (
-                    <img
-                      src={member.photoUrl}
-                      alt={`${member.displayName} — ${member.role}`}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <>
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 opacity-35"
-                        style={{
-                          backgroundImage:
-                            index % 2 === 0
-                              ? 'radial-gradient(circle at 25% 25%, rgba(167,139,250,0.5), transparent 60%)'
-                              : 'radial-gradient(circle at 75% 30%, rgba(34,211,238,0.45), transparent 60%)',
-                        }}
+                <div className="relative aspect-[4/3] flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#19163a] via-[#1b1a33] to-[#0f2636] p-4 text-white">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-40"
+                    style={{
+                      backgroundImage:
+                        index % 2 === 0
+                          ? 'radial-gradient(circle at 25% 25%, rgba(167,139,250,0.5), transparent 60%)'
+                          : 'radial-gradient(circle at 75% 30%, rgba(34,211,238,0.45), transparent 60%)',
+                    }}
+                  />
+                  <div className="relative flex h-[78%] aspect-square items-center justify-center overflow-hidden rounded-full border-2 border-white/30 bg-white/10 ring-4 ring-white/10 shadow-lg">
+                    {member.photoUrl ? (
+                      <img
+                        src={member.photoUrl}
+                        alt={`${member.displayName} — ${member.role}`}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover object-top"
                       />
-                      <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-white/10 font-display text-lg font-bold tracking-wider">
+                    ) : (
+                      <span className="font-display text-2xl sm:text-3xl font-bold tracking-wider">
                         {member.initials}
-                      </div>
-                    </>
-                  )}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5 space-y-2">
