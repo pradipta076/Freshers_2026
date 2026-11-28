@@ -183,7 +183,12 @@ export async function submitRegistrationToFirestore(
     ? clampString(values.teamLeaderEmail, 160).toLowerCase()
     : '';
   const cleanedMembers = isGroup
-    ? normalizeNonLeaderTeamMembers(values.teamMembers, teamLeaderEmail).slice(0, 25)
+    ? normalizeNonLeaderTeamMembers(values.teamMembers, teamLeaderEmail)
+        .slice(0, 25)
+        .map((m) => ({
+          name: clampString(m.name, 120),
+          email: clampString(m.email, 160),
+        }))
     : [];
 
   const participantCount = computeCanonicalParticipantCount(

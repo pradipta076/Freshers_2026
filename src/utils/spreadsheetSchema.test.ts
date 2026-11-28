@@ -115,10 +115,28 @@ test('canonical participant count never double-counts the team leader', () => {
     [
       { name: 'Leader', email: 'leader@example.com' },
       { name: 'Member A', email: 'a@example.com' },
+      { name: 'Member B', email: '' },
+      { name: 'Member C', email: '' },
     ],
     'leader@example.com'
   );
-  assert.deepEqual(cleaned, [{ name: 'Member A', email: 'a@example.com' }]);
+  assert.deepEqual(cleaned, [
+    { name: 'Member A', email: 'a@example.com' },
+    { name: 'Member B', email: '' },
+    { name: 'Member C', email: '' },
+  ]);
+  assert.equal(computeCanonicalParticipantCount('group', cleaned, 'leader@example.com'), 4);
+
+  const rowWithoutEmails = registrationToManagedRow({
+    ...sampleDanceGroup,
+    teamMembers: [
+      { name: 'Rohan Patel', email: '' },
+      { name: 'Meera Nair', email: 'meera@example.com' },
+    ],
+    participantCount: 3,
+  });
+  assert.equal(rowWithoutEmails[8], 'Rohan Patel; Meera Nair (meera@example.com)');
+  assert.equal(rowWithoutEmails[9], 3);
 });
 
 test('computeTabUpsertPlan prevents duplicates and updates only changed rows in-place', () => {

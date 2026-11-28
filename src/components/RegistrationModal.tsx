@@ -293,12 +293,11 @@ export function RegistrationModal({
       const nonLeaderCount = values.teamMembers.filter((m) => {
         const name = m.name.trim();
         const email = m.email.trim().toLowerCase();
-        return name.length >= 2 && email.length > 0 && email !== leaderEmail;
+        return name.length >= 2 && (!email || email !== leaderEmail);
       }).length;
       if (nonLeaderCount === 0) {
         setErrors({
-          teamMembers:
-            'Please add at least 1 team member other than the Team Leader (with a different email ID).',
+          teamMembers: 'Please add at least 1 team member other than the Team Leader.',
         });
         return;
       }
@@ -507,15 +506,21 @@ export function RegistrationModal({
                         <dd className="mt-1.5 space-y-1">
                           {submittedPayload.teamMembers.map((member, i) => (
                             <div
-                              key={`${member.email}-${i}`}
+                              key={`${member.name}-${member.email}-${i}`}
                               className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5"
                             >
                               <span className="font-medium text-[var(--text-primary)]">
                                 {member.name}
                               </span>
-                              <span className="text-[var(--text-secondary)] break-all">
-                                {member.email}
-                              </span>
+                              {member.email ? (
+                                <span className="text-[var(--text-secondary)] break-all">
+                                  {member.email}
+                                </span>
+                              ) : (
+                                <span className="text-[var(--text-muted)] italic">
+                                  Email not provided
+                                </span>
+                              )}
                             </div>
                           ))}
                         </dd>
@@ -770,7 +775,7 @@ export function RegistrationModal({
                     </div>
                   </section>
 
-                  {/* Step 2 (Group Only): Dynamic Team Members with Name + Email ID */}
+                  {/* Step 2 (Group Only): Dynamic Team Members (Name required; Email ID optional) */}
                   <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]/70 p-4 sm:p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -857,7 +862,10 @@ export function RegistrationModal({
                                   htmlFor={`reg-member-email-${index}`}
                                   className="block text-[11px] font-semibold text-[var(--text-secondary)]"
                                 >
-                                  Team Member Email ID
+                                  Team Member Email ID{' '}
+                                  <span className="font-normal text-[var(--text-muted)]">
+                                    (Optional)
+                                  </span>
                                 </label>
                                 <div className="relative">
                                   <Mail
@@ -872,7 +880,7 @@ export function RegistrationModal({
                                     onChange={(e) =>
                                       handleMemberChange(index, 'email', e.target.value)
                                     }
-                                    placeholder={`member${index + 1}@example.com`}
+                                    placeholder={`Optional (e.g. member${index + 1}@example.com)`}
                                     aria-invalid={Boolean(rowErr?.email)}
                                     className={`min-h-[42px] w-full rounded-xl border bg-[var(--bg-surface-alt)]/50 pl-9 pr-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]/20 ${
                                       rowErr?.email

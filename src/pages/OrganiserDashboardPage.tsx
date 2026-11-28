@@ -1111,15 +1111,21 @@ export function OrganiserDashboardPage() {
                     <dd className="space-y-1.5">
                       {selectedRecord.teamMembers.map((member, idx) => (
                         <div
-                          key={`${member.email}-${idx}`}
+                          key={`${member.name}-${member.email}-${idx}`}
                           className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-2 text-xs"
                         >
                           <span className="font-semibold text-[var(--text-primary)]">
                             {member.name}
                           </span>
-                          <span className="text-[var(--text-secondary)] break-all">
-                            {member.email}
-                          </span>
+                          {member.email ? (
+                            <span className="text-[var(--text-secondary)] break-all">
+                              {member.email}
+                            </span>
+                          ) : (
+                            <span className="text-[var(--text-muted)] italic">
+                              Email not provided
+                            </span>
+                          )}
                         </div>
                       ))}
                     </dd>

@@ -63,3 +63,12 @@ test('Dirty Dozen #10-#12: size boundaries and canonical participantCount rules'
   assert.match(rulesSource, /data\.participantCount == 1/);
   assert.match(rulesSource, /data\.participantCount <= data\.teamMembers\.size\(\) \+ 1/);
 });
+
+test('group rules keep teamLeaderEmail mandatory while permitting optional team member email', () => {
+  assert.match(rulesSource, /isValidEmail\(data\.teamLeaderEmail\)/);
+  assert.match(
+    rulesSource,
+    /member\.email is string\s*&& member\.email\.size\(\) <= 160\s*&& \(member\.email\.size\(\) == 0 \|\| isValidEmail\(member\.email\)\)/
+  );
+});
+

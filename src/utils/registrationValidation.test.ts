@@ -122,3 +122,67 @@ test('acting form validates performance title, type, and description instead of 
   assert.equal(payload.performanceTitle, 'First Day on Campus');
   assert.equal(payload.songName, undefined);
 });
+
+test('group registrations across singing, dance, and acting allow optional team member emails while keeping team leader email mandatory', () => {
+  const activities = ['singing', 'dance', 'acting'] as const;
+
+  for (const activity of activities) {
+    const baseGroup = {
+      ...createInitialFormValues(),
+      participationType: 'group' as const,
+      teamName: 'Utkarsh Crew',
+      teamLeaderName: 'Meera Nair',
+      teamLeaderEmail: 'meera@example.edu',
+      contactNumber: '9876543210',
+      teamMembers: [
+        { name: 'Rohan Das', email: '' },
+        { name: 'Kavya Menon', email: '' },
+        { name: 'Dev Patel', email: 'dev@example.edu' },
+      ],
+      songName: 'Kesariya Medley',
+      songLanguage: 'Hindi',
+      performanceTitle: 'Campus Chronicles',
+      performanceType: 'Skit',
+      performanceDescription: 'A lively group skit celebrating student life on campus.',
+    };
+
+    // Valid when team member emails are omitted or partially filled
+    const errors = validateRegistrationForm(activity, baseGroup);
+    assert.equal(
+      countValidationErrors(errors),
+      0,
+      `Expected zero errors for ${activity} group with optional member emails`
+    );
+
+    const payload = buildRegistrationPayload(activity, baseGroup, new Date('2026-11-26T10:00:00Z'));
+    assert.equal(payload.teamMembers?.length, 3);
+    assert.deepEqual(payload.teamMembers, [
+      { name: 'Rohan Das', email: '' },
+      { name: 'Kavya Menon', email: '' },
+      { name: 'Dev Patel', email: 'dev@example.edu' },
+    ]);
+    assert.equal(payload.participantCount, 4);
+
+    // Team Leader email remains strictly mandatory
+    const missingLeaderEmail = { ...baseGroup, teamLeaderEmail: '' };
+    const leaderErrors = validateRegistrationForm(activity, missingLeaderEmail);
+    assert.ok(
+      leaderErrors.teamLeaderEmail,
+      `Expected teamLeaderEmail to remain required for ${activity}`
+    );
+
+    // Non-empty malformed member email is still rejected
+    const badOptionalEmail = {
+      ...baseGroup,
+      teamMembers: [
+        { name: 'Rohan Das', email: '' },
+        { name: 'Kavya Menon', email: 'invalid-email' },
+      ],
+    };
+    const badEmailErrors = validateRegistrationForm(activity, badOptionalEmail);
+    assert.ok(badEmailErrors.teamMembers);
+    assert.ok(badEmailErrors.teamMemberErrors?.[1]?.email);
+    assert.equal(badEmailErrors.teamMemberErrors?.[0], undefined);
+  }
+});
+

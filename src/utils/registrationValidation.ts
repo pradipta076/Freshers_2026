@@ -119,7 +119,8 @@ export function normalizeStoredTeamMembers(
 
 /**
  * Normalizes group team members to non-leader members only (excluding any entry
- * whose email matches teamLeaderEmail and deduplicating duplicate member emails).
+ * whose non-empty email matches teamLeaderEmail and deduplicating duplicate
+ * non-empty member emails). Team member emails are optional.
  * Guarantees the Team Leader is never double-counted.
  */
 export function normalizeNonLeaderTeamMembers(
@@ -134,10 +135,12 @@ export function normalizeNonLeaderTeamMembers(
   for (const member of members) {
     const name = (member.name ?? '').trim();
     const email = (member.email ?? '').trim().toLowerCase();
-    if (!name || !email) continue;
-    if (normalizedLeaderEmail && email === normalizedLeaderEmail) continue;
-    if (seenEmails.has(email)) continue;
-    seenEmails.add(email);
+    if (!name) continue;
+    if (email) {
+      if (normalizedLeaderEmail && email === normalizedLeaderEmail) continue;
+      if (seenEmails.has(email)) continue;
+      seenEmails.add(email);
+    }
     cleaned.push({ name, email });
   }
   return cleaned;
@@ -249,9 +252,7 @@ export function validateRegistrationForm(
       } else if (name.length < 2) {
         rowError.name = 'Name must be at least 2 characters.';
       }
-      if (!email) {
-        rowError.email = 'Enter member email ID.';
-      } else if (!isValidEmail(email)) {
+      if (email && !isValidEmail(email)) {
         rowError.email = 'Enter a valid email ID.';
       }
 
@@ -261,14 +262,14 @@ export function validateRegistrationForm(
     });
 
     if (populatedRowCount === 0) {
-      errors.teamMembers = 'Please add at least 1 team member with name and email ID.';
+      errors.teamMembers = 'Please add at least 1 team member name.';
       memberErrors[0] = {
         name: 'Enter member name.',
-        email: 'Enter member email ID.',
       };
       errors.teamMemberErrors = memberErrors;
     } else if (Object.keys(memberErrors).length > 0) {
-      errors.teamMembers = 'Please complete each team member name and valid email ID.';
+      errors.teamMembers =
+        'Please complete each team member name and check any entered email ID.';
       errors.teamMemberErrors = memberErrors;
     }
   }

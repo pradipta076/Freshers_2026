@@ -84,7 +84,13 @@ export function ActivitiesPage({
                   <p className="text-[var(--text-secondary)]">
                     Members ({entry.teamMembers.length}):{' '}
                     {entry.teamMembers
-                      .map((m) => (typeof m === 'string' ? m : `${m.name} (${m.email})`))
+                      .map((m) =>
+                        typeof m === 'string'
+                          ? m
+                          : m.email
+                            ? `${m.name} (${m.email})`
+                            : m.name
+                      )
                       .join(', ')}
                   </p>
                 )}

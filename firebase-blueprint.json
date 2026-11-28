@@ -60,7 +60,7 @@
         },
         "teamMembers": {
           "type": "array",
-          "description": "Bounded list (<= 25) of non-leader group member objects { name, email }. Empty array for solo."
+          "description": "Bounded list (<= 25) of non-leader group member objects { name, email } where name is required (2-120 chars) and email is optional (empty string or valid email <= 160 chars). Empty array for solo."
         },
         "participantCount": {
           "type": "integer",

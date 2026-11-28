@@ -86,7 +86,9 @@ service cloud.firestore {
         && member.name is string
         && member.name.size() >= 2
         && member.name.size() <= 120
-        && isValidEmail(member.email);
+        && member.email is string
+        && member.email.size() <= 160
+        && (member.email.size() == 0 || isValidEmail(member.email));
     }
 
     function isValidRegistration(data, registrationId) {
