@@ -1,3 +1,7 @@
+import singingStageImage from '../assets/images/activity_singing_stage_1795754517337.jpg';
+import danceInclusiveImage from '../assets/images/activity_dance_inclusive_1795801103271.jpg';
+import actingInclusiveImage from '../assets/images/activity_acting_inclusive_1795801102126.jpg';
+
 export type ActivityId = 'singing' | 'dance' | 'acting';
 
 export interface ActivityConfig {
@@ -121,7 +125,7 @@ export const EVENT_CONFIG = {
       tagline: 'Step up to the mic and set the frequency for the celebration.',
       description:
         'From soulful classical melodies and unplugged acoustic ballads to energetic regional and indie hits. Perform solo with backing tracks or harmonize as a vocal group.',
-      image: '/src/assets/images/activity_singing_stage_1795754517337.jpg',
+      image: singingStageImage,
       imageAlt:
         'Condenser microphone on a concert stage bathed in violet and cyan volumetric lighting',
       accentToken: 'violet',
@@ -140,7 +144,7 @@ export const EVENT_CONFIG = {
       tagline: 'Turn rhythm, energy, and teamwork into an unforgettable stage performance.',
       description:
         'Bring classical grace, contemporary storytelling, hip-hop grooves, folk rhythms, or energetic fusion medleys. Solo showcases and synchronized team performances are both welcome.',
-      image: '/src/assets/images/activity_dance_inclusive_1795801103271.jpg',
+      image: danceInclusiveImage,
       imageAlt:
         'College male and female dancers performing synchronized choreography under violet and cyan stage spotlights',
       accentToken: 'cyan',
@@ -159,7 +163,7 @@ export const EVENT_CONFIG = {
       tagline: 'Bring stories, comedy, and expression to life under the spotlight.',
       description:
         'Take center stage with sharp comic timing, expressive mime, poignant monologues, campus-life skits, or original short plays.',
-      image: '/src/assets/images/activity_acting_inclusive_1795801102126.jpg',
+      image: actingInclusiveImage,
       imageAlt:
         'College male and female performers acting together in an expressive live skit under theatre spotlights',
       accentToken: 'magenta',
