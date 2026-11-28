@@ -10,6 +10,7 @@ import {
 import { EVENT_CONFIG, type ActivityConfig } from '../config/eventConfig';
 import { FloatingSticker } from '../components/PartyStickers';
 import { ResilientImage } from '../components/ResilientImage';
+import { SecretRevealCard } from '../components/SecretRevealCard';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { PreparedRegistrationPayload } from '../utils/registrationValidation';
 
@@ -107,6 +108,9 @@ export function ActivitiesPage({
             onRegister={() => onRegisterActivity(activity)}
           />
         ))}
+
+        {/* The Secret Reveal — Confidential Teaser Card */}
+        <SecretRevealCard />
       </div>
     </div>
   );

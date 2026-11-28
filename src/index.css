@@ -312,7 +312,7 @@
   will-change: transform;
 }
 
-/* 3D perspective utilities for Interactive Digital Invitation */
+/* 3D perspective utilities for Interactive Digital Invitation & Secret Reveal */
 .perspective-1200 {
   perspective: 1200px;
 }
@@ -324,6 +324,140 @@
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+/* Lightweight CSS 3D Sealed Mystery Box (The Secret Reveal) */
+.mystery-box-scene {
+  perspective: 920px;
+}
+
+.mystery-cube-rig {
+  --cube-half: 60px;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .mystery-cube-rig {
+    --cube-half: 68px;
+    width: 136px;
+    height: 136px;
+  }
+}
+
+.mystery-cube-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.mystery-face-front {
+  transform: translateZ(var(--cube-half));
+}
+
+.mystery-face-back {
+  transform: rotateY(180deg) translateZ(var(--cube-half));
+}
+
+.mystery-face-right {
+  transform: rotateY(90deg) translateZ(var(--cube-half));
+}
+
+.mystery-face-left {
+  transform: rotateY(-90deg) translateZ(var(--cube-half));
+}
+
+.mystery-face-top {
+  transform: rotateX(90deg) translateZ(var(--cube-half));
+}
+
+.mystery-face-bottom {
+  transform: rotateX(-90deg) translateZ(var(--cube-half));
+}
+
+@keyframes mysteryFloatSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(-14deg) rotateY(-24deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateX(-10deg) rotateY(-12deg);
+  }
+}
+
+@keyframes mysterySeamShimmer {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mysteryAuraPulse {
+  0%, 100% {
+    opacity: 0.58;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mysteryParticleFloat {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(var(--px, 4px), -14px, 0) scale(1.15);
+  }
+}
+
+@keyframes mysterySuspensePulse {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(-14deg) rotateY(-24deg) scale(1);
+  }
+  25% {
+    transform: translate3d(0, -6px, 0) rotateX(-16deg) rotateY(-30deg) scale(1.06);
+  }
+  55% {
+    transform: translate3d(0, -8px, 0) rotateX(-11deg) rotateY(-12deg) scale(1.08);
+  }
+  80% {
+    transform: translate3d(0, -4px, 0) rotateX(-15deg) rotateY(-22deg) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(-14deg) rotateY(-24deg) scale(1);
+  }
+}
+
+.animate-mystery-float {
+  animation: mysteryFloatSway 5.8s ease-in-out infinite;
+}
+
+.animate-mystery-seam {
+  animation: mysterySeamShimmer 3.8s ease-in-out infinite;
+}
+
+.animate-mystery-aura {
+  animation: mysteryAuraPulse 4.6s ease-in-out infinite;
+}
+
+.animate-mystery-particle {
+  animation: mysteryParticleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-mystery-suspense {
+  animation: mysterySuspensePulse 420ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 /* Skip to main content accessibility link */
@@ -365,7 +499,16 @@
   .animate-spider-crawl,
   .animate-sticker-bob,
   .animate-sticker-wiggle,
-  .animate-sticker-peek {
+  .animate-sticker-peek,
+  .animate-mystery-float,
+  .animate-mystery-seam,
+  .animate-mystery-aura,
+  .animate-mystery-particle,
+  .animate-mystery-suspense {
     animation: none !important;
+  }
+
+  .mystery-cube-rig {
+    transform: rotateX(-14deg) rotateY(-22deg) !important;
   }
 }

@@ -43,6 +43,15 @@ export interface TeamMemberPlaceholder {
 }
 
 /**
+ * UTKARSH MEMORIES — SHARED GOOGLE DRIVE FOLDER URL
+ * Replace the placeholder below with your real HTTPS Google Drive folder link
+ * (e.g. https://drive.google.com/drive/folders/<folder-id>) to activate direct new-tab access.
+ * Note: "Anyone with the link – Viewer" makes the folder viewable by anyone who obtains the link.
+ */
+export const UTKARSH_MEMORIES_DRIVE_URL =
+  'https://drive.google.com/drive/folders/REPLACE_WITH_UTKARSH_MEMORIES_FOLDER_ID';
+
+/**
  * CENTRALIZED EVENT CONFIGURATION
  * UTKARSH — Freshers' Party 2026 · M.A. Education Technology
  * NCERT – Regional Institute of Education, Nellore
@@ -193,6 +202,36 @@ export const EVENT_CONFIG = {
       'Other',
     ],
     actingTypes: ['Monologue', 'Skit', 'Mime', 'Stand-Up / Improv', 'Short Play', 'Other'],
+  },
+
+  memories: {
+    heading: 'UTKARSH MEMORIES',
+    supportingHeading: 'Every celebration leaves behind memories worth keeping.',
+    description:
+      'From unforgettable moments to wonderful memories, this is where our UTKARSH journey will live on. Explore the photographs and videos that capture the spirit of our celebration.',
+    ctaLabel: 'EXPLORE MEMORIES',
+    driveUrl: UTKARSH_MEMORIES_DRIVE_URL,
+    comingSoonTitle: 'UTKARSH Memories Gallery Opening Soon',
+    comingSoonMessage:
+      'Photographs and videos from the celebration will be published in our shared Google Drive folder right here soon. Check back after the festivities!',
+  },
+
+  // Public teaser copy only — keep completely decoupled from active registration activities.
+  secretReveal: {
+    badge: 'TOP SECRET · UTKARSH EXCLUSIVE',
+    heading: 'SOMETHING BIG IS COMING!',
+    description:
+      "An unexpected opportunity. An unforgettable experience. A surprise you haven't seen coming.",
+    closingMessage: 'The secret is locked. The reveal is approaching.',
+    ctaLabel: 'STAY TUNED',
+    whisperText: 'THE REVEAL IS COMING...',
+    modal: {
+      heading: 'YOU FOUND THE SECRET!',
+      lead: 'Well, not quite!',
+      bodyPrimary: 'Something special is being prepared behind the scenes for UTKARSH.',
+      bodySecondary: 'The mystery will be revealed soon. Until then, keep your excitement alive!',
+      footerWhisper: 'THE REVEAL IS COMING...',
+    },
   },
 
   notices: [
