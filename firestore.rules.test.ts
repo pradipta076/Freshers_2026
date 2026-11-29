@@ -72,3 +72,22 @@ test('group rules keep teamLeaderEmail mandatory while permitting optional team 
   );
 });
 
+test('utkarsh_feedback enforces public create-only, admin-only reads, strict schema, rating bounds, and server timestamp', () => {
+  const feedbackBlock = rulesSource.slice(rulesSource.indexOf('match /utkarsh_feedback/{feedbackId}'));
+  assert.match(feedbackBlock, /allow get: if isValidId\(feedbackId\) && isAdmin\(\);/);
+  assert.match(feedbackBlock, /allow list: if isAdmin\(\);/);
+  assert.match(
+    feedbackBlock,
+    /allow create: if isValidId\(feedbackId\)\s*&& isValidFeedback\(incoming\(\)\)\s*&& incoming\(\)\.createdAt == request\.time;/
+  );
+  assert.match(feedbackBlock, /allow update: if false;/);
+  assert.match(feedbackBlock, /allow delete: if false;/);
+
+  assert.match(rulesSource, /data\.feedbackType in \['website', 'event', 'both'\]/);
+  assert.match(rulesSource, /data\.overallRating is int\s*&& data\.overallRating >= 1\s*&& data\.overallRating <= 5/);
+  assert.match(rulesSource, /ratings\.keys\(\)\.hasOnly\(\['websiteDesign', 'activities', 'eventOrganisation'\]\)/);
+  assert.match(rulesSource, /data\.comment\.size\(\) <= 1000/);
+  assert.match(rulesSource, /data\.name\.size\(\) <= 80/);
+});
+
+

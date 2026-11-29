@@ -14,6 +14,7 @@ import {
   Loader2,
   Lock,
   LogOut,
+  MessageSquareText,
   Mic2,
   RefreshCw,
   Search,
@@ -26,6 +27,7 @@ import {
 } from 'lucide-react';
 import { EVENT_CONFIG, type ActivityId } from '../config/eventConfig';
 import { UtkarshEmblem } from '../components/BrandMark';
+import { OrganiserFeedbackTab } from '../components/OrganiserFeedbackTab';
 import {
   connectGoogleSheetsAccess,
   getValidWorkspaceAccessToken,
@@ -52,11 +54,17 @@ import {
   type SheetsSyncConfig,
 } from '../services/registrationService';
 import {
+  formatFriendlyFeedbackError,
+  subscribeToFeedback,
+} from '../services/feedbackService';
+import type { FeedbackRecord } from '../utils/feedbackLogic';
+import {
   EXCEL_FILENAME,
   formatSubmittedAtForSheet,
   SPREADSHEET_TITLE,
 } from '../utils/spreadsheetSchema';
 
+type OrganiserWorkspaceTab = 'registrations' | 'feedback';
 type FilterTab = 'all' | ActivityId;
 
 const FILTER_TABS: { id: FilterTab; label: string }[] = [
@@ -78,10 +86,18 @@ export function OrganiserDashboardPage() {
   >('idle');
   const [copiedUid, setCopiedUid] = useState(false);
 
+  // Top-level Organiser Workspace Tab
+  const [workspaceTab, setWorkspaceTab] = useState<OrganiserWorkspaceTab>('registrations');
+
   // Live Firestore registrations
   const [registrations, setRegistrations] = useState<RegistrationRecord[]>([]);
   const [loadingRegistrations, setLoadingRegistrations] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
+
+  // Live Firestore feedback (separate utkarsh_feedback collection)
+  const [feedbackRecords, setFeedbackRecords] = useState<FeedbackRecord[]>([]);
+  const [loadingFeedback, setLoadingFeedback] = useState(false);
+  const [feedbackError, setFeedbackError] = useState<string | null>(null);
 
   // Filter & Search
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
@@ -119,6 +135,8 @@ export function OrganiserDashboardPage() {
       if (!nextUser) {
         setAdminCheckState('idle');
         setRegistrations([]);
+        setFeedbackRecords([]);
+        setFeedbackError(null);
         setSheetsConfig(null);
         setSyncResult(null);
         setSyncError(null);
@@ -151,13 +169,15 @@ export function OrganiserDashboardPage() {
     };
   }, [authReady, user]);
 
-  // Subscribe to live Firestore registrations & load saved Sheets config ONLY after server admin verification
+  // Subscribe to live Firestore registrations, feedback & load saved Sheets config ONLY after server admin verification
   useEffect(() => {
     if (adminCheckState !== 'authorized') return;
     setLoadingRegistrations(true);
     setDataError(null);
+    setLoadingFeedback(true);
+    setFeedbackError(null);
 
-    const unsubscribe = subscribeToRegistrations(
+    const unsubscribeRegistrations = subscribeToRegistrations(
       (records) => {
         setRegistrations(records);
         setLoadingRegistrations(false);
@@ -165,6 +185,17 @@ export function OrganiserDashboardPage() {
       (error) => {
         setLoadingRegistrations(false);
         setDataError(formatFriendlyFirestoreError(error));
+      }
+    );
+
+    const unsubscribeFeedback = subscribeToFeedback(
+      (records) => {
+        setFeedbackRecords(records);
+        setLoadingFeedback(false);
+      },
+      (error) => {
+        setLoadingFeedback(false);
+        setFeedbackError(formatFriendlyFeedbackError(error));
       }
     );
 
@@ -179,7 +210,10 @@ export function OrganiserDashboardPage() {
         // Non-fatal: config may not exist yet before first sync
       });
 
-    return unsubscribe;
+    return () => {
+      unsubscribeRegistrations();
+      unsubscribeFeedback();
+    };
   }, [adminCheckState]);
 
   // Summary Metrics
@@ -582,7 +616,7 @@ export function OrganiserDashboardPage() {
             </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            Registrations Dashboard
+            {workspaceTab === 'feedback' ? 'Feedback & Ratings' : 'Registrations Dashboard'}
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
             Signed in as <span className="font-semibold text-[var(--text-primary)]">{user.email}</span>
@@ -590,14 +624,16 @@ export function OrganiserDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleExportExcel}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-alt)] cursor-pointer"
-          >
-            <Download className="h-4 w-4 text-[var(--accent-cyan)]" aria-hidden="true" />
-            <span>Download Excel (.xlsx)</span>
-          </button>
+          {workspaceTab === 'registrations' && (
+            <button
+              type="button"
+              onClick={handleExportExcel}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-alt)] cursor-pointer"
+            >
+              <Download className="h-4 w-4 text-[var(--accent-cyan)]" aria-hidden="true" />
+              <span>Download Excel (.xlsx)</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -610,6 +646,55 @@ export function OrganiserDashboardPage() {
         </div>
       </header>
 
+      {/* Organiser Workspace Switcher: Registrations vs. Feedback */}
+      <nav aria-label="Organiser dashboard sections" className="flex flex-wrap items-center gap-2">
+        <div
+          role="tablist"
+          aria-label="Organiser dashboard workspace"
+          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={workspaceTab === 'registrations'}
+            onClick={() => setWorkspaceTab('registrations')}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
+              workspaceTab === 'registrations'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]'
+            }`}
+          >
+            <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+            <span>Registrations</span>
+            <span className="font-mono-tabular text-xs opacity-85">{stats.total}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={workspaceTab === 'feedback'}
+            onClick={() => setWorkspaceTab('feedback')}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
+              workspaceTab === 'feedback'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]'
+            }`}
+          >
+            <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+            <span>Feedback</span>
+            <span className="font-mono-tabular text-xs opacity-85">{feedbackRecords.length}</span>
+          </button>
+        </div>
+      </nav>
+
+      {workspaceTab === 'feedback' ? (
+        <OrganiserFeedbackTab
+          records={feedbackRecords}
+          loading={loadingFeedback}
+          error={feedbackError}
+        />
+      ) : (
+        <>
       {/* 5-KPI Summary Strip */}
       <section aria-label="Registration summary counts" className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
         <KpiCard
@@ -1016,6 +1101,8 @@ export function OrganiserDashboardPage() {
       <p className="text-xs text-[var(--text-muted)] leading-relaxed">
         Designed around Firebase Firestore and Google Sheets free quotas (standard service usage limits apply). Public registration submissions validate structure and server timestamps in Firestore Security Rules; server-side IP rate limiting is not enabled on this client-side tier.
       </p>
+        </>
+      )}
 
       {/* Registration Details Modal */}
       {selectedRecord && (

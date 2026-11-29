@@ -9,6 +9,7 @@ import {
 import { EVENT_CONFIG, type ActivityConfig } from '../config/eventConfig';
 import { AmbientCanvas } from '../components/AmbientCanvas';
 import { ContactSection } from '../components/ContactSection';
+import { FeedbackSection } from '../components/FeedbackSection';
 import { KineticWaveText } from '../components/KineticWaveText';
 import { MemoriesSection } from '../components/MemoriesSection';
 import { FloatingSticker, SpiderCrawlerOrnament } from '../components/PartyStickers';
@@ -406,6 +407,9 @@ export function HomePage({
 
       {/* F. CONTACT US SECTION */}
       <ContactSection />
+
+      {/* G. COMPACT OPTIONAL FEEDBACK BOX (HOMEPAGE ONLY) */}
+      <FeedbackSection />
     </div>
   );
 }

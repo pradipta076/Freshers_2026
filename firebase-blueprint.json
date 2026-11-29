@@ -205,6 +205,49 @@
         "lastSyncSummary",
         "updatedBy"
       ]
+    },
+    "UtkarshFeedback": {
+      "title": "UtkarshFeedback",
+      "description": "Visitor feedback and rating submission for the UTKARSH 2026 website and/or Freshers' Party event.",
+      "type": "object",
+      "properties": {
+        "feedbackType": {
+          "type": "string",
+          "description": "Scope of feedback provided by the visitor.",
+          "enum": ["website", "event", "both"]
+        },
+        "overallRating": {
+          "type": "integer",
+          "description": "Required overall rating from 1 to 5 stars."
+        },
+        "categoryRatings": {
+          "type": "object",
+          "description": "Fixed 3-key map { websiteDesign, activities, eventOrganisation } where each value is an integer 1..5 or null, enforcing category relevance to feedbackType."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional written feedback comment.",
+          "maxLength": 1000
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional visitor display name.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced Firestore timestamp (request.time)."
+        }
+      },
+      "required": [
+        "feedbackType",
+        "overallRating",
+        "categoryRatings",
+        "comment",
+        "name",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -223,6 +266,10 @@
     "/settings/{settingId}": {
       "schema": { "$ref": "#/entities/SheetsConfig" },
       "description": "Admin-only application settings (specifically sheetsConfig) for reusing the Freshers' Party 2026 Google Sheet."
+    },
+    "/utkarsh_feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/UtkarshFeedback" },
+      "description": "Visitor feedback and ratings for UTKARSH 2026. Public create-only with strict schema/range/size/server-timestamp enforcement; verified admin-only get/list; immutable (no update/delete)."
     }
   }
 }

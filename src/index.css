@@ -559,6 +559,21 @@
   animation: studentBurstSpark 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes feedbackReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-feedback-reveal {
+  animation: feedbackReveal 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Skip to main content accessibility link */
 .skip-link {
   position: absolute;
@@ -609,7 +624,8 @@
   .animate-student-sheen,
   .animate-student-bokeh,
   .animate-student-beam,
-  .animate-student-spark {
+  .animate-student-spark,
+  .animate-feedback-reveal {
     animation: none !important;
   }
 

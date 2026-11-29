@@ -24,9 +24,14 @@
 10. **Oversized Payload / Denial-of-Wallet**: Sending a 50KB `performanceDescription` (`> 1000` chars) or `teamMembers` array with 30 entries (`> 25`).
 11. **Malformed Contact / Email**: Registration create with invalid email (`not-an-email`) or short phone (`123`).
 12. **Double-Counted / Invalid Headcount**: Solo registration claiming `participantCount: 5`, or Group registration with `teamName: ""` or `teamMembers: []`.
+13. **Public Feedback Read / Listing Attempt**: Unauthenticated or non-admin user attempting `get(/utkarsh_feedback/{id})` or `list(/utkarsh_feedback)` to scrape visitor names or comments.
+14. **Feedback Rating Out-of-Range / Wrong Type**: Creating `/utkarsh_feedback/{id}` with `overallRating: 0`, `overallRating: 6`, `overallRating: 4.5`, or `overallRating: "5"`.
+15. **Feedback Shadow Field or Mismatched Category Map**: Creating `/utkarsh_feedback/{id}` with extra top-level keys (e.g., `isFeatured: true`), extra keys inside `categoryRatings`, or non-null `activities`/`eventOrganisation` when `feedbackType == 'website'` (or non-null `websiteDesign` when `feedbackType == 'event'`).
+16. **Feedback Oversized Strings / Forged Timestamp / Mutation**: Creating feedback with `comment.size() > 1000`, `name.size() > 80`, client-forged `createdAt != request.time`, or attempting `update`/`delete` on `/utkarsh_feedback/{id}`.
 
 ## 3. Known Free-Tier Operational Limitations
 
-- Public registration runs directly from client browsers against Firestore Spark free tier without a paid Cloud Functions / backend proxy.
+- Public registration and feedback submission run directly from client browsers against Firestore Spark free tier without a paid Cloud Functions / backend proxy.
 - Firestore Security Rules enforce schema validity, server timestamps, atomic ID consistency, and read/delete privacy, **but do not provide server-side IP rate limiting, CAPTCHA, or automated spam/bot defence**.
+- The 5-minute browser cooldown on the Feedback form uses `localStorage` purely as a lightweight client-side convenience to reduce accidental repeat submissions; clearing browser storage or switching browsers bypasses it.
 - Usage remains subject to standard Firebase and Google API quota limits.

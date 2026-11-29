@@ -92,12 +92,36 @@ export function AboutUsPage({
                   />
                   <div className="relative flex h-[78%] aspect-square items-center justify-center overflow-hidden rounded-full border-2 border-white/30 bg-white/10 ring-4 ring-white/10 shadow-lg">
                     {member.photoUrl ? (
-                      <img
-                        src={member.photoUrl}
-                        alt={`${member.displayName} — ${member.role}`}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top"
-                      />
+                      member.photoFit === 'zoom-out' ? (
+                        <>
+                          <img
+                            src={member.photoUrl}
+                            alt=""
+                            aria-hidden="true"
+                            referrerPolicy="no-referrer"
+                            className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover object-center blur-md opacity-85"
+                          />
+                          <img
+                            src={member.photoUrl}
+                            alt={`${member.displayName} — ${member.role}`}
+                            referrerPolicy="no-referrer"
+                            className="relative z-10 h-full w-full object-contain object-center"
+                            style={{
+                              WebkitMaskImage:
+                                'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+                              maskImage:
+                                'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+                            }}
+                          />
+                        </>
+                      ) : (
+                        <img
+                          src={member.photoUrl}
+                          alt={`${member.displayName} — ${member.role}`}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      )
                     ) : (
                       <span className="font-display text-2xl sm:text-3xl font-bold tracking-wider">
                         {member.initials}

@@ -40,6 +40,7 @@ export interface TeamMemberPlaceholder {
   responsibility: string;
   description: string;
   photoUrl?: string;
+  photoFit?: 'cover-top' | 'zoom-out';
 }
 
 export interface FacultyMember {
@@ -390,7 +391,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
-        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Dhrutitapa_photo_dc2a26d2.jpeg`,
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Dhrutitapa_photo_3d8c6d94.jpeg`,
       },
       {
         id: 'member-gautami',
@@ -399,6 +400,8 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Goutami_photo_203019ff.jpeg`,
+        photoFit: 'zoom-out',
       },
       {
         id: 'member-prakash',
@@ -416,6 +419,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Shruti_photo_dd12f708.jpeg`,
       },
       {
         id: 'member-tanmaya',
@@ -424,6 +428,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Tanmaya_photo_d2b817ae.jpeg`,
       },
     ] as TeamMemberPlaceholder[],
   },

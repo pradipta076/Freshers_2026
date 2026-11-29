@@ -263,6 +263,60 @@ service cloud.firestore {
         && data.updatedBy == request.auth.uid;
     }
 
+    function isOptionalStarRating(val) {
+      return val == null || (val is int && val >= 1 && val <= 5);
+    }
+
+    function isValidFeedbackCategoryRatings(ratings, feedbackType) {
+      return ratings is map
+        && ratings.keys().hasAll(['websiteDesign', 'activities', 'eventOrganisation'])
+        && ratings.keys().hasOnly(['websiteDesign', 'activities', 'eventOrganisation'])
+        && isOptionalStarRating(ratings.websiteDesign)
+        && isOptionalStarRating(ratings.activities)
+        && isOptionalStarRating(ratings.eventOrganisation)
+        && (
+          (feedbackType == 'website'
+            && ratings.activities == null
+            && ratings.eventOrganisation == null)
+          ||
+          (feedbackType == 'event'
+            && ratings.websiteDesign == null)
+          ||
+          (feedbackType == 'both')
+        );
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+          'feedbackType',
+          'overallRating',
+          'categoryRatings',
+          'comment',
+          'name',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'feedbackType',
+          'overallRating',
+          'categoryRatings',
+          'comment',
+          'name',
+          'createdAt'
+        ])
+        && data.feedbackType is string
+        && data.feedbackType.size() <= 16
+        && data.feedbackType in ['website', 'event', 'both']
+        && data.overallRating is int
+        && data.overallRating >= 1
+        && data.overallRating <= 5
+        && isValidFeedbackCategoryRatings(data.categoryRatings, data.feedbackType)
+        && data.comment is string
+        && data.comment.size() <= 1000
+        && data.name is string
+        && data.name.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
     // =========================================================================
     // Collection 1: /registrations/{registrationId}
     // Public create-only with server timestamp & atomic counter integrity.
@@ -354,6 +408,23 @@ service cloud.firestore {
         && incoming().lastSyncedAt == request.time;
 
       allow delete: if isAdmin() && settingId == 'sheetsConfig';
+    }
+
+    // =========================================================================
+    // Collection 5: /utkarsh_feedback/{feedbackId}
+    // Public create-only with strict schema, rating bounds, size limits, and
+    // server-enforced timestamp. Verified admin-only read/list; immutable.
+    // =========================================================================
+    match /utkarsh_feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(feedbackId)
+        && isValidFeedback(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
