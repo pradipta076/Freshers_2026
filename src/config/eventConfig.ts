@@ -372,6 +372,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Anuthi_photo_5fbaf303.jpeg`,
       },
       {
         id: 'member-deepak',
@@ -389,6 +390,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Dhrutitapa_photo_dc2a26d2.jpeg`,
       },
       {
         id: 'member-gautami',
