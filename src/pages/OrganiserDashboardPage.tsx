@@ -389,7 +389,7 @@ export function OrganiserDashboardPage() {
 
   if (!authReady || adminCheckState === 'checking') {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center gap-4">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center gap-4">
         <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-primary)]" aria-hidden="true" />
         <p className="text-sm font-medium text-[var(--text-secondary)]">
           Verifying organiser session with server...
@@ -567,7 +567,7 @@ export function OrganiserDashboardPage() {
       : '');
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 space-y-8">
       {/* Top Organiser Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-6">
         <div className="space-y-1.5">

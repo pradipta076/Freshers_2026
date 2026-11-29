@@ -40,7 +40,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
 
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-glass)] backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
@@ -132,7 +132,7 @@ export function Navbar({ activePage, onNavigate, theme, onToggleTheme }: NavbarP
           id="mobile-navigation-drawer"
           className="md:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl"
         >
-          <nav aria-label="Mobile navigation" className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+          <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.id;
               return (

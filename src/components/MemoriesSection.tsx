@@ -21,7 +21,7 @@ export function MemoriesSection() {
       ref={ref}
       id="utkarsh-memories"
       aria-labelledby="utkarsh-memories-heading"
-      className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
     >
       <div
         className={`surface-card relative overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12 transition-all duration-700 ease-out ${
@@ -148,7 +148,7 @@ export function MemoriesSection() {
           <div className="lg:col-span-6">
             <div
               aria-hidden="true"
-              className="relative mx-auto flex min-h-[280px] sm:min-h-[320px] w-full max-w-lg items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#141133] via-[#18163b] to-[#0b2235] p-6 text-white shadow-inner"
+              className="relative mx-auto flex min-h-[300px] sm:min-h-[340px] w-full max-w-xl items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#141133] via-[#18163b] to-[#0b2235] p-6 text-white shadow-inner"
             >
               {/* Soft internal studio spotlights */}
               <div

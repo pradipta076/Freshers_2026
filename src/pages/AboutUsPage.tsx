@@ -12,9 +12,9 @@ export function AboutUsPage({
   onOpenInvitation,
 }: AboutUsPageProps) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-20">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-20">
       {/* Header & Celebration Introduction */}
-      <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
         <div className="lg:col-span-6 space-y-4">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
             {EVENT_CONFIG.about.eyebrow}
@@ -70,7 +70,7 @@ export function AboutUsPage({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
           {EVENT_CONFIG.about.teamMembers.map((member, index) => {
             const isDeveloper = member.responsibility.toLowerCase() === 'developer';
             const isDesigner = member.responsibility.toLowerCase().includes('designer');

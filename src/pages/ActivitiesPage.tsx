@@ -24,7 +24,7 @@ export function ActivitiesPage({
   sessionRegistrations,
 }: ActivitiesPageProps) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-16">
       <section className="max-w-3xl space-y-4">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
           {EVENT_CONFIG.brand.title} &middot; {EVENT_CONFIG.brand.eventContext}
@@ -153,7 +153,7 @@ function ActivityShowcaseCard({
           onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
         >
           <div
-            className="relative h-full min-h-[280px] sm:min-h-[340px] overflow-hidden bg-[#0a0c1b]"
+            className="relative h-full min-h-[280px] sm:min-h-[360px] overflow-hidden bg-[#0a0c1b]"
             style={{
               transform: reducedMotion
                 ? undefined
@@ -205,7 +205,7 @@ function ActivityShowcaseCard({
         </div>
 
         <div
-          className={`lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 ${
+          className={`lg:col-span-7 p-6 sm:p-8 lg:p-11 flex flex-col justify-between space-y-6 ${
             reversed ? 'lg:order-1' : ''
           }`}
         >
