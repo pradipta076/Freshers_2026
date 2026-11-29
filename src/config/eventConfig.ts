@@ -42,6 +42,14 @@ export interface TeamMemberPlaceholder {
   photoUrl?: string;
 }
 
+export interface FacultyMember {
+  id: string;
+  initials: string;
+  displayName: string;
+  designation?: string;
+  photoUrl?: string;
+}
+
 /**
  * UTKARSH MEMORIES — SHARED GOOGLE DRIVE FOLDER URL
  * Replace the placeholder below with your real HTTPS Google Drive folder link
@@ -50,6 +58,11 @@ export interface TeamMemberPlaceholder {
  */
 export const UTKARSH_MEMORIES_DRIVE_URL =
   'https://drive.google.com/drive/folders/REPLACE_WITH_UTKARSH_MEMORIES_FOLDER_ID';
+
+const ASSET_BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
+
+export const UTKARSH_FACULTY_INVITATION_URL = `${ASSET_BASE_URL}assets/aistudio/Utkarsh_Faculty_Invitation_30e4b8ee.html`;
 
 /**
  * CENTRALIZED EVENT CONFIGURATION
@@ -294,6 +307,51 @@ export const EVENT_CONFIG = {
       'NCERT – Regional Institute of Education, Nellore is home to the M.A. Education Technology programme — a vibrant academic community dedicated to educational innovation, collaboration, and holistic student growth.',
     partyDescription:
       "UTKARSH — Freshers' Party 2026 is organised by the Second Year (3rd Semester) Batch 2025–2027 to welcome the incoming Batch 2026–2028. Held on 4 December 2026 from 10 AM onward at Room Number 107, UTKARSH brings everyone together for music, dance, drama, and lasting friendships.",
+    faculty: {
+      eyebrow: 'Our RIE Family · Guidance & Presence',
+      heading: 'Our Esteemed Faculty',
+      intro:
+        'As the senior batch of M.A. Education Technology (2025–2027), we take great joy in welcoming the incoming Batch 2026–2028 to NCERT – Regional Institute of Education, Nellore. What makes our institute feel like home is the RIE family we share — especially our faculty members, whose guidance, encouragement, and presence make UTKARSH truly meaningful. More than an event, this celebration reflects the warmth and togetherness of our academic community.',
+      members: [
+        {
+          id: 'faculty-ramesh-babu',
+          initials: 'RB',
+          displayName: 'Prof. B. Ramesh Babu',
+          designation: 'OSD',
+          photoUrl: `${ASSET_BASE_URL}assets/aistudio/OSD_photo_48c5d606.jpeg`,
+        },
+        {
+          id: 'faculty-vishwanathappa',
+          initials: 'GV',
+          displayName: 'Prof. G. Vishwanathappa',
+          designation: 'Professor',
+        },
+        {
+          id: 'faculty-prakash-badiger',
+          initials: 'PB',
+          displayName: 'Dr. Prakash K. Badiger',
+          designation: 'Associate Professor',
+          photoUrl: `${ASSET_BASE_URL}assets/aistudio/PKBG_photo_3a79d154.jpeg`,
+        },
+        {
+          id: 'faculty-laxmi-narsimha',
+          initials: 'LN',
+          displayName: 'Dr. M. Laxmi Narsimha',
+          designation: 'Assistant Professor',
+        },
+        {
+          id: 'faculty-navindra-bai',
+          initials: 'NB',
+          displayName: 'Dr. Navindra Bai',
+          designation: 'Assistant Professor',
+        },
+        {
+          id: 'faculty-st-singh',
+          initials: 'SS',
+          displayName: 'Mr. S. T. Singh',
+        },
+      ] as FacultyMember[],
+    },
     teamHeading: 'Organising Team · Batch 2025–2027',
     teamSubheading: 'Second Year · 3rd Semester Students (Batch 2025–2027)',
     teamMembers: [
@@ -304,7 +362,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Developer',
         description: 'Batch 2025–2027 · Website Developer & Organising Team',
-        photoUrl: `${typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/'}assets/aistudio/passport-photo_45afc194.png`,
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/passport-photo_45afc194.png`,
       },
       {
         id: 'member-anuthi',
@@ -321,6 +379,7 @@ export const EVENT_CONFIG = {
         role: 'Second Year · 3rd Semester',
         responsibility: 'Organising Team',
         description: 'Batch 2025–2027 · Student Organiser',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/deepak_photo_0bf199d6.jpeg`,
       },
       {
         id: 'member-dhrutitapa',
@@ -343,8 +402,9 @@ export const EVENT_CONFIG = {
         initials: 'PK',
         displayName: 'Prakash Kumar',
         role: 'Second Year · 3rd Semester',
-        responsibility: 'Organising Team',
-        description: 'Batch 2025–2027 · Student Organiser',
+        responsibility: 'UX/UI Designer',
+        description: 'Batch 2025–2027 · UX/UI Designer & Organising Team',
+        photoUrl: `${ASSET_BASE_URL}assets/aistudio/Prakash_Kumar_photo_a2e8519f.jpeg`,
       },
       {
         id: 'member-shruti',

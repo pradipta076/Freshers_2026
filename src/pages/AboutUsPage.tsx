@@ -1,4 +1,5 @@
-import { ArrowRight, Code2, MailOpen, Users } from 'lucide-react';
+import { ArrowRight, Code2, MailOpen, Palette, Users } from 'lucide-react';
+import { FacultySection } from '../components/FacultySection';
 import { EVENT_CONFIG } from '../config/eventConfig';
 
 interface AboutUsPageProps {
@@ -47,6 +48,9 @@ export function AboutUsPage({
         </div>
       </section>
 
+      {/* Our Esteemed Faculty — Placed respectfully above the student Organising Team */}
+      <FacultySection />
+
       {/* Organising Team Profiles — Second Year, 3rd Semester (Batch 2025–2027) */}
       <section className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -69,6 +73,7 @@ export function AboutUsPage({
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {EVENT_CONFIG.about.teamMembers.map((member, index) => {
             const isDeveloper = member.responsibility.toLowerCase() === 'developer';
+            const isDesigner = member.responsibility.toLowerCase().includes('designer');
             return (
               <article
                 key={member.id}
@@ -106,7 +111,10 @@ export function AboutUsPage({
                     {isDeveloper && (
                       <Code2 className="h-3.5 w-3.5 text-[var(--accent-cyan)]" aria-hidden="true" />
                     )}
-                    <span className={isDeveloper ? 'text-[var(--accent-cyan)]' : undefined}>
+                    {isDesigner && (
+                      <Palette className="h-3.5 w-3.5 text-[var(--accent-cyan)]" aria-hidden="true" />
+                    )}
+                    <span className={isDeveloper || isDesigner ? 'text-[var(--accent-cyan)]' : undefined}>
                       {isDeveloper ? 'Developer' : member.responsibility}
                     </span>
                   </div>
@@ -115,6 +123,11 @@ export function AboutUsPage({
                     {isDeveloper && (
                       <span className="ml-1.5 text-xs font-semibold text-[var(--accent-cyan)]">
                         (DEVELOPER)
+                      </span>
+                    )}
+                    {isDesigner && (
+                      <span className="ml-1.5 text-xs font-semibold text-[var(--accent-cyan)]">
+                        (UX/UI designer)
                       </span>
                     )}
                   </h3>
