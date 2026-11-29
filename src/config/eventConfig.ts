@@ -62,6 +62,7 @@ export const UTKARSH_MEMORIES_DRIVE_URL =
 const ASSET_BASE_URL =
   typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
 
+export const UTKARSH_STUDENT_INVITATION_URL = `${ASSET_BASE_URL}assets/aistudio/Student__Invitation_5dab13d4.jpeg`;
 export const UTKARSH_FACULTY_INVITATION_URL = `${ASSET_BASE_URL}assets/aistudio/Utkarsh_Faculty_Invitation_30e4b8ee.html`;
 
 /**

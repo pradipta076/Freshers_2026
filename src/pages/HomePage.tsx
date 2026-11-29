@@ -51,8 +51,8 @@ export function HomePage({
 
         <AmbientCanvas theme={theme} paused={ambientPaused} />
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:px-10 lg:pt-20 lg:pb-24">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Hero Editorial Column */}
             <div className="flex flex-col justify-center lg:col-span-6 space-y-6">
               <div className="space-y-2.5">
@@ -153,8 +153,8 @@ export function HomePage({
       </section>
 
       {/* A. WELCOME SECTION + B. EVENT HIGHLIGHTS BENTO */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-start">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 space-y-3">
             <p className="text-xs font-semibold text-[var(--accent-primary)]">
               {EVENT_CONFIG.welcome.eyebrow}
@@ -163,7 +163,7 @@ export function HomePage({
               {EVENT_CONFIG.welcome.heading}
             </h2>
           </div>
-          <div className="lg:col-span-7 max-w-2xl space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
+          <div className="lg:col-span-7 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
             {EVENT_CONFIG.welcome.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -178,14 +178,14 @@ export function HomePage({
             <FloatingSticker emoji="🎊" motion="wiggle" className="text-xl sm:text-2xl" />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:gap-5 md:grid-cols-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
             {EVENT_CONFIG.highlights.map((item, index) => {
               const cleanSpan = index < 3 ? 'md:col-span-2' : 'md:col-span-3';
               const highlightEmojis = ['📅', '⏰', '📍', '🤝', '🌟'] as const;
               return (
                 <div
                   key={item.label}
-                  className={`surface-card relative rounded-2xl p-6 lg:p-7 flex flex-col justify-between gap-4 ${cleanSpan}`}
+                  className={`surface-card relative rounded-2xl p-6 flex flex-col justify-between gap-4 ${cleanSpan}`}
                 >
                   <FloatingSticker
                     emoji={highlightEmojis[index] ?? '✨'}
@@ -212,7 +212,7 @@ export function HomePage({
       </section>
 
       {/* C. ACTIVITIES PREVIEW */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <p className="text-xs font-semibold text-[var(--accent-cyan)]">
@@ -236,7 +236,7 @@ export function HomePage({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-7">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {EVENT_CONFIG.activities.map((activity, idx) => {
             const cardSticker =
               activity.id === 'singing' ? '🎤' : activity.id === 'dance' ? '🕺' : '🎭';
@@ -274,7 +274,7 @@ export function HomePage({
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6 lg:p-7 space-y-5">
+                  <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
                     <div className="space-y-2.5">
                       <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
                         {activity.title}
@@ -311,7 +311,7 @@ export function HomePage({
       {/* D. DRESS CODE GUIDELINES SECTION */}
       <section
         aria-labelledby="dress-code-heading"
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8"
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8"
       >
         <div className="space-y-2">
           <p className="text-xs font-semibold text-[var(--accent-primary)]">
@@ -328,7 +328,7 @@ export function HomePage({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:gap-7 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="relative">
             <FloatingSticker
               emoji="🤵"
@@ -338,7 +338,7 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onOpenDressCode('boys')}
-              className="surface-card group relative w-full overflow-hidden rounded-2xl p-8 lg:p-9 text-left transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--accent-primary)] cursor-pointer"
+              className="surface-card group relative w-full overflow-hidden rounded-2xl p-8 text-left transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--accent-primary)] cursor-pointer"
             >
               <div
                 aria-hidden="true"
@@ -375,7 +375,7 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onOpenDressCode('girls')}
-              className="surface-card group relative w-full overflow-hidden rounded-2xl p-8 lg:p-9 text-left transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--accent-cyan)] cursor-pointer"
+              className="surface-card group relative w-full overflow-hidden rounded-2xl p-8 text-left transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--accent-cyan)] cursor-pointer"
             >
               <div
                 aria-hidden="true"
