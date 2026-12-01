@@ -343,6 +343,7 @@ export const EVENT_CONFIG = {
           initials: 'LN',
           displayName: 'Dr. M. Laxmi Narsimha',
           designation: 'Assistant Professor',
+          photoUrl: `${ASSET_BASE_URL}assets/aistudio/Laxmi_photo_3214aca1.JPG`,
         },
         {
           id: 'faculty-navindra-bai',
