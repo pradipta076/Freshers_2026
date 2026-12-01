@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
+import {
+  UTKARSH_BOYS_DRESS_CODE_URL,
+  UTKARSH_GIRLS_DRESS_CODE_URL,
+} from '../config/eventConfig';
 
 export type DressCodeCategory = 'boys' | 'girls';
 
@@ -61,15 +65,22 @@ export function DressCodeModal({ category, onClose }: DressCodeModalProps) {
 
   if (!category) return null;
 
-  const title =
-    category === 'boys'
-      ? 'Dress Code Guidelines for Boys'
-      : 'Dress Code Guidelines for Girls';
+  const isBoys = category === 'boys';
+  const title = isBoys
+    ? 'Dress Code Guidelines for Boys'
+    : 'Dress Code Guidelines for Girls';
+  const posterUrl = isBoys ? UTKARSH_BOYS_DRESS_CODE_URL : UTKARSH_GIRLS_DRESS_CODE_URL;
+  const posterAlt = isBoys
+    ? "UTKARSH Freshers' Party Dress Code for Boys — Mundu Set"
+    : "UTKARSH Freshers' Party Dress Code for Girls — Smart Casual";
+  const downloadFilename = isBoys
+    ? 'UTKARSH_2026_Dress_Code_Boys.jpeg'
+    : 'UTKARSH_2026_Dress_Code_Girls.jpeg';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="presentation">
       <div
-        className="absolute inset-0 bg-black/75"
+        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -79,32 +90,49 @@ export function DressCodeModal({ category, onClose }: DressCodeModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="dress-code-dialog-title"
-        className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-8 shadow-2xl"
+        className="relative z-10 w-full max-w-lg sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-6 shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
           <h2
             id="dress-code-dialog-title"
-            className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]"
+            className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]"
           >
             {title}
           </h2>
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label={`Close ${title}`}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={posterUrl}
+              download={downloadFilename}
+              aria-label={`Download ${title} poster`}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            >
+              <Download className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              <span className="hidden sm:inline">Download</span>
+            </a>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label={`Close ${title}`}
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {/* Clean blank document area ready for future dress code guidelines and photographs */}
         <div
           data-testid={`dress-code-document-${category}`}
-          className="mt-6 min-h-[360px] sm:min-h-[420px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-        />
+          className="mt-4 flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[#0b0718] p-2.5 sm:p-3.5"
+        >
+          <img
+            src={posterUrl}
+            alt={posterAlt}
+            className="max-h-[74vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+          />
+        </div>
       </div>
     </div>
   );

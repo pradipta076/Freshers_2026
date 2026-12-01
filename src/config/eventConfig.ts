@@ -65,6 +65,8 @@ const ASSET_BASE_URL =
 
 export const UTKARSH_STUDENT_INVITATION_URL = `${ASSET_BASE_URL}assets/aistudio/Student__Invitation_5dab13d4.jpeg`;
 export const UTKARSH_FACULTY_INVITATION_URL = `${ASSET_BASE_URL}assets/aistudio/Utkarsh_Faculty_Invitation_30e4b8ee.html`;
+export const UTKARSH_BOYS_DRESS_CODE_URL = `${ASSET_BASE_URL}assets/aistudio/Dress_code_456f481d.jpeg`;
+export const UTKARSH_GIRLS_DRESS_CODE_URL = `${ASSET_BASE_URL}assets/aistudio/Dress_code_girl_0ac55def.jpeg`;
 
 /**
  * CENTRALIZED EVENT CONFIGURATION
