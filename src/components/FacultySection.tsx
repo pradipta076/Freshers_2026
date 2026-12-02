@@ -51,6 +51,9 @@ interface FacultyCardProps {
 function FacultyCard({ member }: FacultyCardProps) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const showPhoto = Boolean(member.photoUrl) && !photoFailed;
+  const portraitAlt = [member.displayName, member.designation, member.secondaryRole]
+    .filter(Boolean)
+    .join(', ');
 
   return (
     <article className="group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-5 sm:px-5 sm:py-5 transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform hover:z-10 hover:scale-[1.03] hover:border-[var(--accent-gold)]/55 motion-reduce:hover:scale-100 motion-reduce:transition-none">
@@ -65,11 +68,7 @@ function FacultyCard({ member }: FacultyCardProps) {
         {showPhoto ? (
           <img
             src={member.photoUrl}
-            alt={
-              member.designation
-                ? `${member.displayName}, ${member.designation}`
-                : member.displayName
-            }
+            alt={portraitAlt}
             referrerPolicy="no-referrer"
             onError={() => setPhotoFailed(true)}
             className="h-full w-full object-cover object-top"
@@ -92,6 +91,11 @@ function FacultyCard({ member }: FacultyCardProps) {
         {member.designation && (
           <p className="mt-1 text-xs sm:text-sm font-medium text-[var(--accent-gold)]">
             {member.designation}
+          </p>
+        )}
+        {member.secondaryRole && (
+          <p className="mt-0.5 text-xs font-medium text-[var(--text-secondary)]">
+            {member.secondaryRole}
           </p>
         )}
       </div>
