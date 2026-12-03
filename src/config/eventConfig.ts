@@ -106,9 +106,14 @@ export const EVENT_CONFIG = {
   details: {
     date: '4 December 2026',
     time: '10 AM Onward',
-    venueName: 'Room Number 107',
+    venueName: 'Seminar Hall (106)',
+    previousVenueName: 'Room Number 107',
     venueInstitution: 'Regional Institute of Education, Nellore',
-    venueFull: 'Room Number 107, Regional Institute of Education, Nellore',
+    venueFull: 'Seminar Hall (106), Regional Institute of Education, Nellore',
+    venueFinalNote:
+      'Venue updated from Room Number 107 to Seminar Hall (106), Regional Institute of Education, Nellore. Seminar Hall (106) is the final confirmed venue — please follow this updated venue even though the integrated invitation card still displays Room 107.',
+    venueShortStarNote:
+      'Venue updated from Room Number 107 to Seminar Hall (106) — Final Confirmed Venue.',
   },
 
   welcome: {
@@ -133,8 +138,9 @@ export const EVENT_CONFIG = {
     },
     {
       label: 'Venue',
-      value: 'Room Number 107',
-      note: 'Equipped with stage lighting, sound, and acoustics for live cultural performances.',
+      value: 'Seminar Hall (106)',
+      previousValue: 'Room Number 107',
+      note: 'Updated from Room Number 107. Equipped with stage lighting, sound, and acoustics for live cultural performances.',
     },
     {
       label: 'Organising & Welcoming Batches',
@@ -263,27 +269,27 @@ export const EVENT_CONFIG = {
       documentLabel: 'Download Guidelines (.txt)',
       documentFilename: 'utkarsh-freshers-party-2026-guidelines.txt',
       documentBody:
-        "UTKARSH — FRESHERS' PARTY 2026 · M.A. EDUCATION TECHNOLOGY\nNCERT – REGIONAL INSTITUTE OF EDUCATION, NELLORE\n\nDate: 4 December 2026\nTime: 10 AM Onward\nVenue: Room Number 107, Regional Institute of Education, Nellore\nOrganised by: Batch 2025–2027 | Welcoming: Batch 2026–2028\n\n1. Categories: Singing, Dance, and Acting (Solo & Group).\n2. Audio Tracks: Singing and Dance participants should share backing tracks with the organising team prior to soundcheck.\n3. Check-in: Performers are requested to report to Room Number 107 ahead of 10 AM.",
+        "UTKARSH — FRESHERS' PARTY 2026 · M.A. EDUCATION TECHNOLOGY\nNCERT – REGIONAL INSTITUTE OF EDUCATION, NELLORE\n\nDate: 4 December 2026\nTime: 10 AM Onward\nVenue: Seminar Hall (106), Regional Institute of Education, Nellore (*Updated from Room Number 107 — Final Venue)\nOrganised by: Batch 2025–2027 | Welcoming: Batch 2026–2028\n\n1. Categories: Singing, Dance, and Acting (Solo & Group).\n2. Audio Tracks: Singing and Dance participants should share backing tracks with the organising team prior to soundcheck.\n3. Check-in: Performers are requested to report to Seminar Hall (106) ahead of 10 AM.",
     },
     {
       id: 'notice-2',
       title: 'Audio Track Preparation for Singing & Dance Acts',
       category: 'Guidelines',
-      dateLabel: 'Venue: Room Number 107',
+      dateLabel: 'Venue: Seminar Hall (106)',
       summary:
         'Participants registering for Singing or Dance can upload supporting files directly inside the registration form or submit their final MP3/WAV track to the Batch 2025–2027 audio desk.',
       documentLabel: 'Download Audio Checklist (.txt)',
       documentFilename: 'utkarsh-freshers-party-2026-audio-checklist.txt',
       documentBody:
-        "UTKARSH — FRESHERS' PARTY 2026 · AUDIO SUBMISSION CHECKLIST\n\n- Preferred Format: MP3 (320 kbps) or WAV\n- Suggested Filename: Category_ParticipantOrTeamName_SongTitle.mp3\n- Keep a backup copy available on 4 December 2026 at Room Number 107, Regional Institute of Education, Nellore.",
+        "UTKARSH — FRESHERS' PARTY 2026 · AUDIO SUBMISSION CHECKLIST\n\n- Preferred Format: MP3 (320 kbps) or WAV\n- Suggested Filename: Category_ParticipantOrTeamName_SongTitle.mp3\n- Keep a backup copy available on 4 December 2026 at Seminar Hall (106), Regional Institute of Education, Nellore (*Updated from Room Number 107).",
     },
     {
       id: 'notice-3',
-      title: 'Venue & Arrival Schedule — Room Number 107',
+      title: 'Venue & Arrival Schedule — Seminar Hall (106)',
       category: 'Schedule',
-      dateLabel: '4 December 2026',
+      dateLabel: '4 December 2026 · Final Venue',
       summary:
-        'UTKARSH — Freshers\' Party 2026 begins at 10 AM onward at Room Number 107, Regional Institute of Education, Nellore. All members of Batch 2026–2028 are warmly invited.',
+        'UTKARSH — Freshers\' Party 2026 begins at 10 AM onward at Seminar Hall (106), Regional Institute of Education, Nellore (*updated from Room Number 107 — final venue). All members of Batch 2026–2028 are warmly invited.',
     },
   ] as NoticeItem[],
 
@@ -311,7 +317,7 @@ export const EVENT_CONFIG = {
     institutionDescription:
       'NCERT – Regional Institute of Education, Nellore is home to the M.A. Education Technology programme — a vibrant academic community dedicated to educational innovation, collaboration, and holistic student growth.',
     partyDescription:
-      "UTKARSH — Freshers' Party 2026 is organised by the Second Year (3rd Semester) Batch 2025–2027 to welcome the incoming Batch 2026–2028. Held on 4 December 2026 from 10 AM onward at Room Number 107, UTKARSH brings everyone together for music, dance, drama, and lasting friendships.",
+      "UTKARSH — Freshers' Party 2026 is organised by the Second Year (3rd Semester) Batch 2025–2027 to welcome the incoming Batch 2026–2028. Held on 4 December 2026 from 10 AM onward at Seminar Hall (106), UTKARSH brings everyone together for music, dance, drama, and lasting friendships.",
     faculty: {
       eyebrow: 'Our RIE Family · Guidance & Presence',
       heading: 'Our Esteemed Faculty',

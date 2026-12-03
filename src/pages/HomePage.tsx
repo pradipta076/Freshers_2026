@@ -183,11 +183,26 @@ export function HomePage({
             {EVENT_CONFIG.highlights.map((item, index) => {
               const cleanSpan = index < 3 ? 'md:col-span-2' : 'md:col-span-3';
               const highlightEmojis = ['📅', '⏰', '📍', '🤝', '🌟'] as const;
+              const isVenueCard = item.label === 'Venue';
+              const previousVenue = 'previousValue' in item ? item.previousValue : undefined;
+
               return (
                 <div
                   key={item.label}
-                  className={`surface-card relative rounded-2xl p-6 flex flex-col justify-between gap-4 ${cleanSpan}`}
+                  className={`surface-card relative rounded-2xl p-6 flex flex-col justify-between gap-4 ${cleanSpan} ${
+                    isVenueCard
+                      ? 'border-[var(--accent-gold)]/55 bg-[var(--bg-surface)]'
+                      : ''
+                  }`}
                 >
+                  {isVenueCard && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
+                    >
+                      <span className="absolute inset-x-0 top-0 h-[2.5px] bg-[var(--accent-gold)]" />
+                    </div>
+                  )}
                   <FloatingSticker
                     emoji={highlightEmojis[index] ?? '✨'}
                     motion="bob"
@@ -195,12 +210,32 @@ export function HomePage({
                     className="absolute -top-3 right-4 text-xl"
                   />
                   <div className="space-y-2">
-                    <p className="text-xs font-medium text-[var(--accent-primary)]">
+                    <p
+                      className={`text-xs font-semibold ${
+                        isVenueCard
+                          ? 'text-[var(--accent-gold)]'
+                          : 'font-medium text-[var(--accent-primary)]'
+                      }`}
+                    >
                       0{index + 1}. {item.label}
+                      {isVenueCard && (
+                        <>
+                          {' '}
+                          <span aria-hidden="true">&middot;</span> Updated
+                        </>
+                      )}
                     </p>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                       {item.value}
                     </h3>
+                    {isVenueCard && previousVenue && (
+                      <p className="text-xs font-medium text-[var(--text-muted)]">
+                        Updated from{' '}
+                        <span className="line-through decoration-[var(--accent-gold)]/70">
+                          {previousVenue}
+                        </span>
+                      </p>
+                    )}
                   </div>
                   <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     {item.note}
@@ -209,6 +244,51 @@ export function HomePage({
               );
             })}
           </div>
+
+          {/* Star-Marked Final Venue Update Notice */}
+          <aside
+            role="note"
+            aria-label="Important final venue update"
+            className="relative overflow-hidden rounded-2xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-soft)] px-5 py-4 sm:px-6 sm:py-5"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[var(--accent-gold)]/75"
+            />
+            <div className="flex items-start gap-3.5">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 font-display text-lg sm:text-xl font-bold leading-none text-[var(--accent-gold)]"
+              >
+                &#9733;
+              </span>
+              <div className="space-y-1">
+                <p className="font-display text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                  Important Venue Update &middot; Final Venue:{' '}
+                  <span className="text-[var(--accent-gold)]">
+                    {EVENT_CONFIG.details.venueName}
+                  </span>
+                </p>
+                <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <span className="font-semibold text-[var(--text-primary)]">*Note:</span>{' '}
+                  The venue has been updated from{' '}
+                  <span className="line-through text-[var(--text-muted)]">
+                    {EVENT_CONFIG.details.previousVenueName}
+                  </span>{' '}
+                  to{' '}
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    {EVENT_CONFIG.details.venueName}
+                  </strong>
+                  , {EVENT_CONFIG.details.venueInstitution}. Please note that{' '}
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    {EVENT_CONFIG.details.venueName} is the final confirmed venue
+                  </strong>{' '}
+                  &mdash; even though the integrated invitation card still mentions{' '}
+                  {EVENT_CONFIG.details.previousVenueName}.
+                </p>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 

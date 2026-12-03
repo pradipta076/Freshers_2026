@@ -27,6 +27,21 @@ export function AboutUsPage({
         <div className="lg:col-span-6 space-y-5 text-base leading-relaxed text-[var(--text-secondary)]">
           <p>{EVENT_CONFIG.about.institutionDescription}</p>
           <p>{EVENT_CONFIG.about.partyDescription}</p>
+          <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+            <span aria-hidden="true" className="mr-1.5 font-bold text-[var(--accent-gold)]">
+              &#9733;
+            </span>
+            <span className="font-semibold text-[var(--text-primary)]">*Venue Update:</span>{' '}
+            Updated from{' '}
+            <span className="line-through text-[var(--text-muted)]">
+              {EVENT_CONFIG.details.previousVenueName}
+            </span>{' '}
+            to{' '}
+            <strong className="font-semibold text-[var(--text-primary)]">
+              {EVENT_CONFIG.details.venueName}
+            </strong>{' '}
+            (Final Venue).
+          </p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"

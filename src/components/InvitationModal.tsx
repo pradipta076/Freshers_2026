@@ -465,7 +465,7 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
                     {!studentImageFailed ? (
                       <img
                         src={UTKARSH_STUDENT_INVITATION_URL}
-                        alt="UTKARSH Freshers' Party 2026 Official Student Invitation — 4 December, 10:00 AM Onwards, Room 107, RIE College, Dress Code Ethnic, Organised by M.A. Education Technology Batch 2025-27"
+                        alt="UTKARSH Freshers' Party 2026 Official Student Invitation — 4 December, 10:00 AM Onwards, Venue updated from Room 107 to Seminar Hall (106), RIE College, Dress Code Ethnic, Organised by M.A. Education Technology Batch 2025-27"
                         referrerPolicy="no-referrer"
                         onError={() => setStudentImageFailed(true)}
                         className="block h-full w-full object-contain"
@@ -535,6 +535,29 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
                   />
                 ))}
               </div>
+            </div>
+
+            <div
+              role="note"
+              className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-soft)] px-4 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]"
+            >
+              <span aria-hidden="true" className="mr-1.5 font-bold text-[var(--accent-gold)]">
+                &#9733;
+              </span>
+              <strong className="font-semibold text-[var(--text-primary)]">*Venue Update:</strong>{' '}
+              Updated from{' '}
+              <span className="line-through text-[var(--text-muted)]">
+                {EVENT_CONFIG.details.previousVenueName}
+              </span>{' '}
+              to{' '}
+              <strong className="font-semibold text-[var(--text-primary)]">
+                {EVENT_CONFIG.details.venueName}
+              </strong>{' '}
+              (Final Venue). Please follow{' '}
+              <strong className="font-semibold text-[var(--text-primary)]">
+                {EVENT_CONFIG.details.venueName}
+              </strong>{' '}
+              for the event.
             </div>
 
             <p className="text-center text-xs text-[var(--text-muted)]">
